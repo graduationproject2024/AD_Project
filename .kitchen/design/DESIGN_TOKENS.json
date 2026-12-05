@@ -1,0 +1,318 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$metadata": {
+    "project": "Anas Al-Dahlawi Cement & Volcanic Products Factory",
+    "projectAr": "مصنع أنس الدهلوي للمنتجات الأسمنتية والبركانية",
+    "location": "Al-Madinah Industrial City (MODON), Saudi Arabia",
+    "version": "1.0.0",
+    "direction": "Monumental Materiality & Precision 3D",
+    "wcagTarget": "WCAG 2.2 AA",
+    "rtlFirstClass": true,
+    "cssVariablePrefix": "--ad"
+  },
+  "color": {
+    "primitive": {
+      "charcoal": {
+        "950": { "value": "#1C1E22", "description": "Wet volcanic basalt / deepest foundry canvas & light ink" },
+        "900": { "value": "#2B2E33", "description": "Master brand deep graphite charcoal" },
+        "800": { "value": "#383B40", "description": "Basalt slate elevated dark surface & strong border" },
+        "700": { "value": "#52565E", "description": "Graphite slate secondary text on light concrete" },
+        "600": { "value": "#5A5E66", "description": "Aggregate ash muted captions (AA verified on #E5E1D8)" },
+        "500": { "value": "#63676F", "description": "Strong dark-surface structural border" }
+      },
+      "concrete": {
+        "50": { "value": "#FFFFFF", "description": "Elevated laboratory paper / input surface" },
+        "100": { "value": "#F3F1EC", "description": "Architectural cast limestone concrete canvas & dark ink" },
+        "200": { "value": "#E5E1D8", "description": "Raw formwork stone secondary light surface" },
+        "300": { "value": "#CFCAC0", "description": "Mortar joint hairline border on light concrete" },
+        "400": { "value": "#B8B3A8", "description": "Dry curing border / table rule" },
+        "500": { "value": "#C5C2BA", "description": "Pozzolan mist secondary ink on dark charcoal" },
+        "600": { "value": "#A8A59E", "description": "Dry ash muted ink on elevated dark basalt (#383B40)" }
+      },
+      "terracotta": {
+        "300": { "value": "#F27642", "description": "Heated kiln glint (AA text accent on #2B2E33/#1C1E22)" },
+        "400": { "value": "#E85D24", "description": "Silo racing stripe vibrant terracotta (Primary CTA fill with #1C1E22 ink)" },
+        "500": { "value": "#E0521E", "description": "Master 3-cube emblem terracotta (UI borders, icons, >=24px display)" },
+        "600": { "value": "#D44E19", "description": "Primary CTA hover fill with #1C1E22 ink" },
+        "700": { "value": "#A8360E", "description": "Kiln-fired oxide (AA small text & white-fg variant on light concrete)" }
+      },
+      "mineralStatus": {
+        "pine600": { "value": "#1E6B43" },
+        "pine100": { "value": "#E6F2EB" },
+        "jade400": { "value": "#4EBF7F" },
+        "jade900": { "value": "#1D3026" },
+        "ochre700": { "value": "#8A5000" },
+        "ochre500": { "value": "#B56B00" },
+        "ochre100": { "value": "#F7EFE0" },
+        "amber400": { "value": "#E5A93B" },
+        "amber900": { "value": "#332B1D" },
+        "crimson700": { "value": "#B42318" },
+        "crimson100": { "value": "#FCECEB" },
+        "coral400": { "value": "#F27469" },
+        "coral900": { "value": "#362020" },
+        "steel700": { "value": "#2D5A7B" },
+        "steel100": { "value": "#E7F0F6" },
+        "steel400": { "value": "#73A8CC" },
+        "steel900": { "value": "#1E2B36" }
+      }
+    },
+    "semantic": {
+      "light": {
+        "bgCanvas": { "value": "{color.primitive.concrete.100}", "hex": "#F3F1EC" },
+        "bgSurface": { "value": "{color.primitive.concrete.50}", "hex": "#FFFFFF" },
+        "bgSunken": { "value": "{color.primitive.concrete.200}", "hex": "#E5E1D8" },
+        "inkPrimary": { "value": "{color.primitive.charcoal.950}", "hex": "#1C1E22" },
+        "inkSecondary": { "value": "{color.primitive.charcoal.700}", "hex": "#52565E" },
+        "inkMuted": { "value": "{color.primitive.charcoal.600}", "hex": "#5A5E66" },
+        "borderHairline": { "value": "{color.primitive.concrete.300}", "hex": "#CFCAC0" },
+        "borderStrong": { "value": "{color.primitive.charcoal.800}", "hex": "#383B40" },
+        "accentPrimary": { "value": "{color.primitive.terracotta.400}", "hex": "#E85D24" },
+        "accentHover": { "value": "{color.primitive.terracotta.600}", "hex": "#D44E19" },
+        "accentBrandUi": { "value": "{color.primitive.terracotta.500}", "hex": "#E0521E" },
+        "accentInk": { "value": "{color.primitive.terracotta.700}", "hex": "#A8360E" },
+        "accentContrastFg": { "value": "{color.primitive.charcoal.950}", "hex": "#1C1E22" },
+        "focusRing": { "value": "{color.primitive.terracotta.400}", "hex": "#E85D24" },
+        "status": {
+          "success": { "ink": "#1E6B43", "border": "#1E6B43", "bg": "#E6F2EB" },
+          "warning": { "ink": "#8A5000", "border": "#B56B00", "bg": "#F7EFE0" },
+          "error": { "ink": "#B42318", "border": "#B42318", "bg": "#FCECEB" },
+          "info": { "ink": "#2D5A7B", "border": "#2D5A7B", "bg": "#E7F0F6" }
+        }
+      },
+      "dark": {
+        "bgCanvas": { "value": "{color.primitive.charcoal.950}", "hex": "#1C1E22" },
+        "bgSurface": { "value": "{color.primitive.charcoal.900}", "hex": "#2B2E33" },
+        "bgElevated": { "value": "{color.primitive.charcoal.800}", "hex": "#383B40" },
+        "inkPrimary": { "value": "{color.primitive.concrete.100}", "hex": "#F3F1EC" },
+        "inkSecondary": { "value": "{color.primitive.concrete.500}", "hex": "#C5C2BA" },
+        "inkMuted": { "value": "{color.primitive.concrete.600}", "hex": "#A8A59E" },
+        "borderHairline": { "value": "{color.primitive.charcoal.800}", "hex": "#383B40" },
+        "borderStrong": { "value": "{color.primitive.charcoal.500}", "hex": "#63676F" },
+        "accentPrimary": { "value": "{color.primitive.terracotta.400}", "hex": "#E85D24" },
+        "accentHover": { "value": "{color.primitive.terracotta.300}", "hex": "#F27642" },
+        "accentBrandUi": { "value": "{color.primitive.terracotta.500}", "hex": "#E0521E" },
+        "accentInk": { "value": "{color.primitive.terracotta.300}", "hex": "#F27642" },
+        "accentContrastFg": { "value": "{color.primitive.charcoal.950}", "hex": "#1C1E22" },
+        "focusRing": { "value": "{color.primitive.terracotta.400}", "hex": "#E85D24" },
+        "status": {
+          "success": { "ink": "#4EBF7F", "border": "#3E9E67", "bg": "#1D3026" },
+          "warning": { "ink": "#E5A93B", "border": "#C99028", "bg": "#332B1D" },
+          "error": { "ink": "#F27469", "border": "#D9594E", "bg": "#362020" },
+          "info": { "ink": "#73A8CC", "border": "#5589AD", "bg": "#1E2B36" }
+        }
+      }
+    },
+    "contrastAudit": [
+      { "fg": "#1C1E22", "bg": "#F3F1EC", "ratio": 14.79, "level": "AAA", "scope": "light-body-and-headings" },
+      { "fg": "#2B2E33", "bg": "#F3F1EC", "ratio": 12.07, "level": "AAA", "scope": "light-subheadings" },
+      { "fg": "#52565E", "bg": "#F3F1EC", "ratio": 6.52, "level": "AA+", "scope": "light-secondary-prose" },
+      { "fg": "#5A5E66", "bg": "#E5E1D8", "ratio": 4.99, "level": "AA", "scope": "light-muted-on-sunken" },
+      { "fg": "#A8360E", "bg": "#F3F1EC", "ratio": 5.82, "level": "AA", "scope": "light-small-accent-link" },
+      { "fg": "#A8360E", "bg": "#E5E1D8", "ratio": 5.03, "level": "AA", "scope": "light-small-accent-on-sunken" },
+      { "fg": "#F3F1EC", "bg": "#1C1E22", "ratio": 14.79, "level": "AAA", "scope": "dark-primary-text" },
+      { "fg": "#C5C2BA", "bg": "#2B2E33", "ratio": 7.66, "level": "AAA", "scope": "dark-secondary-text" },
+      { "fg": "#A8A59E", "bg": "#383B40", "ratio": 4.56, "level": "AA", "scope": "dark-muted-on-elevated" },
+      { "fg": "#F27642", "bg": "#2B2E33", "ratio": 4.83, "level": "AA", "scope": "dark-small-accent-ink" },
+      { "fg": "#E85D24", "bg": "#1C1E22", "ratio": 4.79, "level": "AA", "scope": "dark-accent-on-canvas" },
+      { "fg": "#1C1E22", "bg": "#E85D24", "ratio": 4.79, "level": "AA", "scope": "primary-cta-button" },
+      { "fg": "#E0521E", "bg": "#F3F1EC", "ratio": 3.45, "level": "AA-Large-UI-Only", "scope": "borders-icons-large-display-only" }
+    ]
+  },
+  "typography": {
+    "fontFamily": {
+      "arabic": "'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, sans-serif",
+      "display": "'Space Grotesk', 'IBM Plex Sans', sans-serif",
+      "sans": "'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif",
+      "mono": "'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace"
+    },
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "scale": {
+      "hero": {
+        "fontSize": "clamp(2.35rem, 1.4rem + 4.2vw, 4.75rem)",
+        "lineHeightLtr": 1.04,
+        "lineHeightRtl": 1.20,
+        "letterSpacingLtr": "-0.03em",
+        "letterSpacingRtl": "0em",
+        "fontWeight": 700,
+        "maxMeasure": "22ch"
+      },
+      "h2": {
+        "fontSize": "clamp(1.75rem, 1.2rem + 2.2vw, 3.0rem)",
+        "lineHeightLtr": 1.12,
+        "lineHeightRtl": 1.28,
+        "letterSpacingLtr": "-0.02em",
+        "letterSpacingRtl": "0em",
+        "fontWeight": 700,
+        "maxMeasure": "28ch"
+      },
+      "h3": {
+        "fontSize": "clamp(1.35rem, 1.05rem + 1.1vw, 2.0rem)",
+        "lineHeightLtr": 1.20,
+        "lineHeightRtl": 1.35,
+        "letterSpacingLtr": "-0.015em",
+        "letterSpacingRtl": "0em",
+        "fontWeight": 600,
+        "maxMeasure": "36ch"
+      },
+      "h4": {
+        "fontSize": "clamp(1.125rem, 1.0rem + 0.4vw, 1.375rem)",
+        "lineHeightLtr": 1.30,
+        "lineHeightRtl": 1.42,
+        "letterSpacingLtr": "-0.01em",
+        "letterSpacingRtl": "0em",
+        "fontWeight": 600,
+        "maxMeasure": "42ch"
+      },
+      "bodyLg": {
+        "fontSize": "clamp(1.0625rem, 1rem + 0.35vw, 1.25rem)",
+        "lineHeightLtr": 1.55,
+        "lineHeightRtl": 1.68,
+        "letterSpacingLtr": "0em",
+        "letterSpacingRtl": "0em",
+        "fontWeight": 400,
+        "maxMeasure": "64ch"
+      },
+      "body": {
+        "fontSize": "1rem",
+        "lineHeightLtr": 1.55,
+        "lineHeightRtl": 1.70,
+        "letterSpacingLtr": "0em",
+        "letterSpacingRtl": "0em",
+        "fontWeight": 400,
+        "maxMeasure": "68ch"
+      },
+      "ui": {
+        "fontSize": "0.9375rem",
+        "lineHeightLtr": 1.35,
+        "lineHeightRtl": 1.50,
+        "letterSpacingLtr": "0.01em",
+        "letterSpacingRtl": "0em",
+        "fontWeight": 500
+      },
+      "caption": {
+        "fontSize": "0.8125rem",
+        "lineHeightLtr": 1.45,
+        "lineHeightRtl": 1.60,
+        "letterSpacingLtr": "0em",
+        "letterSpacingRtl": "0em",
+        "fontWeight": 400,
+        "maxMeasure": "60ch"
+      },
+      "specMono": {
+        "fontSize": "0.8125rem",
+        "lineHeightLtr": 1.40,
+        "lineHeightRtl": 1.40,
+        "letterSpacingLtr": "0.02em",
+        "letterSpacingRtl": "0.02em",
+        "fontWeight": 500,
+        "fontVariantNumeric": "tabular-nums"
+      }
+    }
+  },
+  "spacing": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px",
+    "16": "64px",
+    "20": "80px",
+    "24": "96px",
+    "32": "128px",
+    "touchTargetMin": "44px",
+    "headerHeightMobile": "64px",
+    "headerHeightDesktop": "72px",
+    "containerMax": "1360px"
+  },
+  "breakpoints": {
+    "xs320": "320px",
+    "xs360": "360px",
+    "sm375": "375px",
+    "sm390": "390px",
+    "sm430": "430px",
+    "md768": "768px",
+    "lg1024": "1024px",
+    "xl1280": "1280px",
+    "xxl1440": "1440px",
+    "max1920": "1920px"
+  },
+  "grid": {
+    "mobile": { "columns": 4, "gutter": "16px", "marginInline": "16px" },
+    "tablet": { "columns": 8, "gutter": "24px", "marginInline": "32px" },
+    "desktop": { "columns": 12, "gutter": "32px", "marginInline": "48px", "maxWidth": "1360px" }
+  },
+  "radius": {
+    "none": "0px",
+    "xs": "2px",
+    "sm": "4px",
+    "statusDotOnly": "9999px"
+  },
+  "borderWidth": {
+    "hairline": "1px",
+    "emphasis": "2px",
+    "siloStripe": "4px"
+  },
+  "elevation": {
+    "none": "none",
+    "hud": "0 8px 24px -8px rgba(15, 17, 20, 0.45)",
+    "drawer": "0 16px 40px -12px rgba(15, 17, 20, 0.32)"
+  },
+  "motion": {
+    "duration": {
+      "instant": "80ms",
+      "fast": "160ms",
+      "base": "280ms",
+      "slow": "480ms"
+    },
+    "easing": {
+      "hydraulic": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "mechanical": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "reducedMotion": {
+      "duration": "0.01ms",
+      "disableScrollTriggers": true,
+      "disable3DAutoRotate": true
+    }
+  },
+  "viewer3d": {
+    "stageBackdrop": "radial-gradient(circle at 50% 45%, #2B2E33 0%, #1C1E22 78%)",
+    "floorGridColor": "#383B40",
+    "originCrosshairColor": "#E0521E",
+    "lights": {
+      "keyColor": "#FFF9F2",
+      "keyIntensity": 2.1,
+      "fillColor": "#C9D4DE",
+      "fillIntensity": 0.65,
+      "rimColor": "#E85D24",
+      "rimIntensity": 0.35
+    },
+    "bounds": {
+      "desktopMinHeight": "540px",
+      "desktopMaxHeight": "720px",
+      "desktopAspectRatio": "16 / 10",
+      "mobileHeightClamp": "clamp(300px, 50svh, 400px)",
+      "maxDpr": 1.75,
+      "maxTextureSize": 1024,
+      "maxDrawCalls": 35
+    }
+  },
+  "zIndex": {
+    "base": 0,
+    "gridLines": 1,
+    "sticky": 20,
+    "header": 40,
+    "hud": 30,
+    "drawer": 60,
+    "modal": 80,
+    "toast": 100
+  }
+}

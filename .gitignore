@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+.data/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db*
+tsconfig.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+.kitchen/screenshots/debug-*.png
+.kitchen/evidence/dahlawi-rea-evidence.json
+.kitchen/evidence/dahlawi-live/
+.kitchen/evidence/pdf-pages/
+.kitchen/3d-sources/*.jpg

@@ -1,0 +1,594 @@
+[
+  {
+    "slug": "cement-hollow-10x20x40",
+    "glb": "/models/cement-hollow-10x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.1
+    },
+    "geometry_type": "3hole",
+    "concrete_material": "cement",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 872,
+    "bytes": 95332,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-hollow-15x20x40",
+    "glb": "/models/cement-hollow-15x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.15
+    },
+    "geometry_type": "3hole",
+    "concrete_material": "cement",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 872,
+    "bytes": 95332,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-hollow-20x20x40",
+    "glb": "/models/cement-hollow-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "3hole",
+    "concrete_material": "cement",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 872,
+    "bytes": 95332,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-hollow-25x20x40",
+    "glb": "/models/cement-hollow-25x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.25
+    },
+    "geometry_type": "3hole",
+    "concrete_material": "cement",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 872,
+    "bytes": 95304,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-hollow-30x20x40",
+    "glb": "/models/cement-hollow-30x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.3
+    },
+    "geometry_type": "3hole",
+    "concrete_material": "cement",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 872,
+    "bytes": 95332,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-solid-10x20x40",
+    "glb": "/models/cement-solid-10x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.1
+    },
+    "geometry_type": "solid",
+    "concrete_material": "cement",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 188,
+    "bytes": 21452,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-solid-15x20x40",
+    "glb": "/models/cement-solid-15x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.15
+    },
+    "geometry_type": "solid",
+    "concrete_material": "cement",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 188,
+    "bytes": 21452,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-solid-20x20x40",
+    "glb": "/models/cement-solid-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "solid",
+    "concrete_material": "cement",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 188,
+    "bytes": 21452,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-insulated-white-20x20x40",
+    "glb": "/models/cement-insulated-white-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "strip",
+    "concrete_material": "cement",
+    "insulation_material": "eps-white",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194348,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-insulated-white-25x20x40",
+    "glb": "/models/cement-insulated-white-25x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.25
+    },
+    "geometry_type": "strip",
+    "concrete_material": "cement",
+    "insulation_material": "eps-white",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194320,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-insulated-white-30x20x40",
+    "glb": "/models/cement-insulated-white-30x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.3
+    },
+    "geometry_type": "strip",
+    "concrete_material": "cement",
+    "insulation_material": "eps-white",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194348,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-insulated-jafali-25x20x40",
+    "glb": "/models/cement-insulated-jafali-25x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.25
+    },
+    "geometry_type": "strip",
+    "concrete_material": "cement",
+    "insulation_material": "xps-blue",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194320,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-insulated-jafali-30x20x40",
+    "glb": "/models/cement-insulated-jafali-30x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.3
+    },
+    "geometry_type": "strip",
+    "concrete_material": "cement",
+    "insulation_material": "xps-blue",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194348,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-eight-hole-20x20x40",
+    "glb": "/models/cement-eight-hole-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "8hole",
+    "concrete_material": "cement",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 2012,
+    "bytes": 218456,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-hollow-10x20x40",
+    "glb": "/models/volcanic-hollow-10x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.1
+    },
+    "geometry_type": "3hole",
+    "concrete_material": "volcanic",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 872,
+    "bytes": 95336,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-hollow-15x20x40",
+    "glb": "/models/volcanic-hollow-15x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.15
+    },
+    "geometry_type": "3hole",
+    "concrete_material": "volcanic",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 872,
+    "bytes": 95336,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-hollow-20x20x40",
+    "glb": "/models/volcanic-hollow-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "3hole",
+    "concrete_material": "volcanic",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 872,
+    "bytes": 95336,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-hollow-25x20x40",
+    "glb": "/models/volcanic-hollow-25x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.25
+    },
+    "geometry_type": "3hole",
+    "concrete_material": "volcanic",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 872,
+    "bytes": 95308,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-hollow-30x20x40",
+    "glb": "/models/volcanic-hollow-30x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.3
+    },
+    "geometry_type": "3hole",
+    "concrete_material": "volcanic",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 872,
+    "bytes": 95336,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-solid-10x20x40",
+    "glb": "/models/volcanic-solid-10x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.1
+    },
+    "geometry_type": "solid",
+    "concrete_material": "volcanic",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 188,
+    "bytes": 21456,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-solid-15x20x40",
+    "glb": "/models/volcanic-solid-15x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.15
+    },
+    "geometry_type": "solid",
+    "concrete_material": "volcanic",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 188,
+    "bytes": 21456,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-insulated-white-20x20x40",
+    "glb": "/models/volcanic-insulated-white-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "strip",
+    "concrete_material": "volcanic",
+    "insulation_material": "eps-white",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194352,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-insulated-white-25x20x40",
+    "glb": "/models/volcanic-insulated-white-25x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.25
+    },
+    "geometry_type": "strip",
+    "concrete_material": "volcanic",
+    "insulation_material": "eps-white",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194324,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-insulated-white-30x20x40",
+    "glb": "/models/volcanic-insulated-white-30x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.3
+    },
+    "geometry_type": "strip",
+    "concrete_material": "volcanic",
+    "insulation_material": "eps-white",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194352,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-insulated-jafali-20x20x40",
+    "glb": "/models/volcanic-insulated-jafali-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "strip",
+    "concrete_material": "volcanic",
+    "insulation_material": "xps-blue",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194352,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-insulated-jafali-25x20x40",
+    "glb": "/models/volcanic-insulated-jafali-25x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.25
+    },
+    "geometry_type": "strip",
+    "concrete_material": "volcanic",
+    "insulation_material": "xps-blue",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194324,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-insulated-jafali-30x20x40",
+    "glb": "/models/volcanic-insulated-jafali-30x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.3
+    },
+    "geometry_type": "strip",
+    "concrete_material": "volcanic",
+    "insulation_material": "xps-blue",
+    "has_exploded_core": true,
+    "triangles": 1780,
+    "bytes": 194352,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-eight-hole-20x20x40",
+    "glb": "/models/volcanic-eight-hole-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "8hole",
+    "concrete_material": "volcanic",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 2012,
+    "bytes": 218460,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-ribbed-white-20x20x40",
+    "glb": "/models/volcanic-ribbed-white-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "sandwich",
+    "concrete_material": "volcanic",
+    "insulation_material": "eps-white",
+    "has_exploded_core": true,
+    "triangles": 1636,
+    "bytes": 178804,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-ribbed-white-25x20x40",
+    "glb": "/models/volcanic-ribbed-white-25x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.25
+    },
+    "geometry_type": "sandwich",
+    "concrete_material": "volcanic",
+    "insulation_material": "eps-white",
+    "has_exploded_core": true,
+    "triangles": 1636,
+    "bytes": 178776,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-ribbed-white-30x20x40",
+    "glb": "/models/volcanic-ribbed-white-30x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.3
+    },
+    "geometry_type": "sandwich",
+    "concrete_material": "volcanic",
+    "insulation_material": "eps-white",
+    "has_exploded_core": true,
+    "triangles": 1636,
+    "bytes": 178808,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-ribbed-blue-20x20x40",
+    "glb": "/models/volcanic-ribbed-blue-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "sandwich",
+    "concrete_material": "volcanic",
+    "insulation_material": "xps-blue",
+    "has_exploded_core": true,
+    "triangles": 1636,
+    "bytes": 178804,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-ribbed-blue-25x20x40",
+    "glb": "/models/volcanic-ribbed-blue-25x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.25
+    },
+    "geometry_type": "sandwich",
+    "concrete_material": "volcanic",
+    "insulation_material": "xps-blue",
+    "has_exploded_core": true,
+    "triangles": 1636,
+    "bytes": 178776,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-ribbed-blue-30x20x40",
+    "glb": "/models/volcanic-ribbed-blue-30x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.3
+    },
+    "geometry_type": "sandwich",
+    "concrete_material": "volcanic",
+    "insulation_material": "xps-blue",
+    "has_exploded_core": true,
+    "triangles": 1636,
+    "bytes": 178808,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-u-plumbing-20x20x40",
+    "glb": "/models/volcanic-u-plumbing-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "ublock",
+    "concrete_material": "volcanic",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 76,
+    "bytes": 9356,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "cement-u-plumbing-20x20x40",
+    "glb": "/models/cement-u-plumbing-20x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.2
+    },
+    "geometry_type": "ublock",
+    "concrete_material": "cement",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 76,
+    "bytes": 9352,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  },
+  {
+    "slug": "volcanic-six-hole-15x20x40",
+    "glb": "/models/volcanic-six-hole-15x20x40.glb",
+    "dimensions_m": {
+      "length": 0.4,
+      "height": 0.2,
+      "width": 0.15
+    },
+    "geometry_type": "6hole",
+    "concrete_material": "volcanic",
+    "insulation_material": null,
+    "has_exploded_core": false,
+    "triangles": 404,
+    "bytes": 44788,
+    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+  }
+]
