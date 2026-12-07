@@ -1,0 +1,1042 @@
+{
+  "timestamp": "2026-12-07T11:53:07.924Z",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/cement-hollow-three-hole",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/cement-solid",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/cement-insulated-white-strip",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/cement-insulated-jafali-strip",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/cement-eight-hole",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/cement-plumbing-u-block",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/volcanic-hollow-three-hole",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/volcanic-solid",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/volcanic-insulated-white-strip",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/volcanic-insulated-jafali-strip",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/volcanic-eight-hole",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/volcanic-ribbed-blue-sandwich",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/volcanic-ribbed-white-sandwich",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/volcanic-u-block-plumbing",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/products/volcanic-six-hole-new",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/showroom",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/compare",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/services",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/manufacturing",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/about",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/film",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/quote",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    },
+    {
+      "route": "/admin/quotes",
+      "status": 200,
+      "overflow": 0,
+      "brokenImgs": 0
+    }
+  ],
+  "viewports": [
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/products",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/products",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/products",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/products",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/products",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/products",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/products",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/products",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/products",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/products",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/showroom",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/showroom",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/showroom",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/showroom",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/showroom",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/showroom",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/showroom",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/showroom",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/showroom",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/showroom",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/compare",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/compare",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/compare",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/compare",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/compare",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/compare",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/compare",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/compare",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/compare",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/compare",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/quote",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/quote",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/quote",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/quote",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/quote",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/quote",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/quote",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/quote",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/quote",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "ar",
+      "route": "/quote",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/products",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/products",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/products",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/products",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/products",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/products",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/products",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/products",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/products",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/products",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/showroom",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/showroom",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/showroom",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/showroom",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/showroom",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/showroom",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/showroom",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/showroom",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/showroom",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/showroom",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/compare",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/compare",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/compare",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/compare",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/compare",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/compare",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/compare",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/compare",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/compare",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/compare",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/quote",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/quote",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/quote",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/quote",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/quote",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/quote",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/quote",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/quote",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/quote",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "route": "/quote",
+      "width": 1920,
+      "overflow": 0
+    }
+  ],
+  "crossBrowser": [
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "route": "/?lang=ar",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "route": "/?lang=en",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "route": "/showroom",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "route": "/quote",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "route": "/?lang=ar",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "route": "/?lang=en",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "route": "/showroom",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "route": "/quote",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "msedge",
+      "width": 1440,
+      "route": "/?lang=ar",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "msedge",
+      "width": 1440,
+      "route": "/?lang=en",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "msedge",
+      "width": 1440,
+      "route": "/showroom",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "msedge",
+      "width": 1440,
+      "route": "/quote",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "msedge",
+      "width": 375,
+      "route": "/?lang=ar",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "msedge",
+      "width": 375,
+      "route": "/?lang=en",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "msedge",
+      "width": 375,
+      "route": "/showroom",
+      "status": 200,
+      "overflow": 0
+    },
+    {
+      "engine": "msedge",
+      "width": 375,
+      "route": "/quote",
+      "status": 200,
+      "overflow": 0
+    }
+  ],
+  "crossBrowserSkipped": [
+    {
+      "engine": "firefox-1543",
+      "reason": "Playwright 1.65.2 requires firefox-1578 protocol; cached binary on host is firefox-1543"
+    }
+  ],
+  "homepageGates": {
+    "canvasesOnHome": 0,
+    "videoReady": true,
+    "hasOfficialName": true,
+    "hasSlogan": true,
+    "heroCtaCount": 2,
+    "hasHeroPauseBtn": true,
+    "heroPauseBox": 44,
+    "hasAll6Stages": true,
+    "hasChairmanQuote": true,
+    "hasTeamQuote": true,
+    "hasAll7Sectors": true,
+    "partnerCount": 13,
+    "partnerBroken": 0
+  },
+  "showroom3d": [
+    {
+      "id": "B06",
+      "width": 851,
+      "height": 560
+    },
+    {
+      "id": "C01",
+      "width": 851,
+      "height": 560
+    },
+    {
+      "id": "A01",
+      "width": 851,
+      "height": 560
+    },
+    {
+      "id": "A05",
+      "width": 851,
+      "height": 560
+    },
+    {
+      "id": "B08",
+      "width": 851,
+      "height": 560
+    }
+  ],
+  "axeViolations": [],
+  "securityChecks": {
+    "legacyFallbackRejected401": true,
+    "fakeSkuRejected400": true,
+    "nonDigitTailBypassRejected400": true,
+    "wrongTailRejected404": true,
+    "bilingualErrorsVerified": true
+  },
+  "quoteE2E": {
+    "referenceId": "ADQ-20261207-B3027799FA",
+    "landlineIdemRef": "ADQ-20261207-750EFDBA59",
+    "idempotencyDeduplicated": true,
+    "arabicIndicQtyParsed": 2500,
+    "adminUpdatedStatus": "Under Review"
+  },
+  "consoleErrors": [],
+  "httpErrors": []
+}

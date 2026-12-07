@@ -8,6 +8,7 @@ interface RateLimitEntry {
 
 const BUCKET_STORE = new Map<string, RateLimitEntry>();
 const MAX_BUCKETS = 5000;
+const SAFE_HOST_PATTERN = /^[a-zA-Z0-9.-]+(?::\d{1,5})?$/;
 
 /**
  * Non-incrementing check whether a rate-limit bucket is already exhausted.
@@ -38,7 +39,6 @@ export function checkRateLimit(
   const now = Date.now();
   const compositeKey = `${namespace}:${key.slice(0, 120)}`;
 
-  // Prune expired buckets opportunistically when approaching cap
   if (BUCKET_STORE.size >= MAX_BUCKETS) {
     for (const [k, entry] of BUCKET_STORE.entries()) {
       const fresh = entry.timestamps.filter((t) => now - t < windowMs);
@@ -49,7 +49,6 @@ export function checkRateLimit(
       }
       if (BUCKET_STORE.size < MAX_BUCKETS * 0.8) break;
     }
-    // If still full, evict oldest bucket
     if (BUCKET_STORE.size >= MAX_BUCKETS) {
       const firstKey = BUCKET_STORE.keys().next().value;
       if (firstKey) BUCKET_STORE.delete(firstKey);
@@ -89,20 +88,66 @@ export function constantTimeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(ha, hb);
 }
 
+function normalizeHostPort(hostRaw: string, proto: string): string {
+  const lower = hostRaw.trim().toLowerCase();
+  if (!lower) return '';
+  if (proto === 'https:' && lower.endsWith(':443')) {
+    return lower.slice(0, -4);
+  }
+  if (proto === 'http:' && lower.endsWith(':80')) {
+    return lower.slice(0, -3);
+  }
+  return lower;
+}
+
+function addCandidateHosts(set: Set<string>, rawHeader: string | null | undefined, proto: string): void {
+  if (!rawHeader) return;
+  const first = rawHeader.split(',')[0]?.trim() || '';
+  if (!first || !SAFE_HOST_PATTERN.test(first)) return;
+  const normalized = normalizeHostPort(first, proto);
+  if (normalized) set.add(normalized);
+}
+
+/**
+ * Reverse-proxy safe Origin check supporting standard Host, trusted X-Forwarded-Host,
+ * and optional PUBLIC_SITE_HOST allowlist while blocking cross-site fetches.
+ */
 export function verifySameOriginRequest(req: NextRequest): boolean {
-  const fetchSite = req.headers.get('sec-fetch-site');
+  const fetchSite = req.headers.get('sec-fetch-site')?.trim().toLowerCase();
   if (fetchSite === 'cross-site') return false;
 
   const origin = req.headers.get('origin');
-  if (!origin) return true; // non-browser / direct API client
-  const host = req.headers.get('host');
-  if (!host) return false;
+  if (!origin) return true; // Non-browser or direct server API client
+
+  let originUrl: URL;
   try {
-    const originHost = new URL(origin).host;
-    return originHost === host;
+    originUrl = new URL(origin);
   } catch {
     return false;
   }
+
+  if (originUrl.protocol !== 'http:' && originUrl.protocol !== 'https:') {
+    return false;
+  }
+
+  const forwardedProtoRaw = req.headers.get('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase();
+  const effectiveProto =
+    forwardedProtoRaw === 'https'
+      ? 'https:'
+      : forwardedProtoRaw === 'http'
+        ? 'http:'
+        : originUrl.protocol;
+
+  const originHost = normalizeHostPort(originUrl.host, originUrl.protocol);
+  if (!originHost) return false;
+
+  const allowedHosts = new Set<string>();
+  addCandidateHosts(allowedHosts, req.headers.get('host'), effectiveProto);
+  addCandidateHosts(allowedHosts, req.headers.get('x-forwarded-host'), effectiveProto);
+  addCandidateHosts(allowedHosts, process.env.PUBLIC_SITE_HOST, 'https:');
+
+  if (allowedHosts.size === 0) return false;
+  return allowedHosts.has(originHost);
 }
 
 export function sanitizeCsvCell(value: unknown): string {

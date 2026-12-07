@@ -4,13 +4,19 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { createPhotoDerivedMaterial, createThreeStage } from '@/lib/pbr-materials';
+import {
+  createPhotoDerivedMaterial,
+  createThreeStage,
+  getSharedDracoLoader,
+  type ConcreteMaterialKey,
+  type InsulationCoreKey,
+} from '@/lib/pbr-materials';
 
 export interface CompareSpecimen {
   sku: string;
   glbUrl: string;
-  concreteMaterial: 'cement' | 'volcanic';
-  insulationCore: 'none' | 'eps-white' | 'xps-blue';
+  concreteMaterial: ConcreteMaterialKey;
+  insulationCore: InsulationCoreKey;
   label: string;
 }
 
@@ -24,12 +30,17 @@ export function Comparison3DViewer({ items, locale }: { items: CompareSpecimen[]
     if (!host || items.length === 0) return;
 
     const w = host.clientWidth || 720;
-    const h = host.clientHeight || 380;
+    const h = host.clientHeight || 400;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let stage: ReturnType<typeof createThreeStage>;
     try {
-      stage = createThreeStage(host, w, h, 2.4, 12);
+      stage = createThreeStage(host, w, h, {
+        showCompareGrid: true,
+        gridSize: 2.4,
+        gridDivs: 12,
+        envIntensity: 0.46,
+      });
     } catch {
       setWebglError(true);
       return;
@@ -59,16 +70,20 @@ export function Comparison3DViewer({ items, locale }: { items: CompareSpecimen[]
     controls.enableDamping = !reducedMotion;
     controls.maxPolarAngle = Math.PI * 0.49;
 
-    const key = new THREE.DirectionalLight('#FFF9F2', 2.2);
+    const key = new THREE.DirectionalLight('#FFFDF8', 2.05);
     key.position.set(1.5, 2.2, 1.5);
     key.castShadow = true;
     scene.add(key);
-    const fill = new THREE.DirectionalLight('#C9D4DE', 0.72);
-    fill.position.set(-1.5, 1.0, -0.8);
+    const fill = new THREE.DirectionalLight('#DCE6F0', 0.85);
+    fill.position.set(-1.5, 1.1, -0.8);
     scene.add(fill);
+    const rim = new THREE.DirectionalLight('#FFFFFF', 0.32);
+    rim.position.set(0.0, 0.8, -1.5);
+    scene.add(rim);
 
     let disposed = false;
     const loader = new GLTFLoader();
+    loader.setDRACOLoader(getSharedDracoLoader());
     const loadedRoots: THREE.Group[] = [];
     const mats: THREE.Material[] = [];
 
@@ -109,7 +124,7 @@ export function Comparison3DViewer({ items, locale }: { items: CompareSpecimen[]
 
     const ro = new ResizeObserver(() => {
       const nw = host.clientWidth || 720;
-      const nh = host.clientHeight || 380;
+      const nh = host.clientHeight || 400;
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
       const nextZ = computeCamZ(nw, nh);
@@ -138,24 +153,28 @@ export function Comparison3DViewer({ items, locale }: { items: CompareSpecimen[]
         })
       );
       mats.forEach((m) => m.dispose());
+      key.shadow?.map?.dispose();
+      key.dispose();
+      fill.dispose();
+      rim.dispose();
       stage.disposeStage();
     };
   }, [items]);
 
   return (
-    <div className="overflow-hidden border border-[#383B40] bg-[#1C1E22]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#383B40] bg-[#2B2E33] px-4 py-2 text-xs text-[#C5C2BA]">
-        <span>
+    <div className="overflow-hidden border border-[#CFCAC0] bg-[#FFFFFF]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CFCAC0] bg-[#F6F4EF] px-4 py-2.5 text-xs text-[#52565E]">
+        <span className="font-medium text-[#1C1E22]">
           {isAr
-            ? 'مقارنة المقياس الفيزيائي الحقيقي (كل مربع شبكة = 20 سم × 20 سم)'
-            : 'True Proportional Physical Scale Comparison (Grid square = 20 cm × 20 cm)'}
+            ? 'مقارنة المقياس الفيزيائي الحقيقي (كل مربع مرجعي = 20 سم × 20 سم)'
+            : 'True Proportional Physical Scale Comparison (Reference square = 20 cm × 20 cm)'}
         </span>
-        <span className="font-mono-spec text-[#F27642]" dir={isAr ? 'rtl' : 'ltr'}>
+        <span className="font-mono-spec font-semibold text-[#A8360E]" dir={isAr ? 'rtl' : 'ltr'}>
           {isAr ? 'مقياس 1:1 حقيقي' : '1:1 SCALE'}
         </span>
       </div>
       {webglError ? (
-        <div className="flex h-[300px] items-center justify-center p-6 text-center text-xs text-[#C5C2BA]">
+        <div className="flex h-[320px] items-center justify-center bg-[#F6F4EF] p-6 text-center text-xs text-[#52565E]">
           {isAr
             ? 'تعذر تفعيل العرض ثلاثي الأبعاد للمقارنة — يرجى مراجعة جدول المواصفات المفصل أدناه.'
             : '3D WebGL comparison paused — inspect full technical specification matrix below.'}
@@ -165,7 +184,7 @@ export function Comparison3DViewer({ items, locale }: { items: CompareSpecimen[]
           ref={hostRef}
           role="img"
           aria-label={isAr ? 'مقارنة ثلاثية الأبعاد للمقاسات' : '1:1 scale 3D comparison viewport'}
-          className="h-[340px] sm:h-[420px] w-full bg-[radial-gradient(circle_at_center,#2B2E33_0%,#1C1E22_75%)]"
+          className="h-[340px] sm:h-[420px] w-full bg-[radial-gradient(circle_at_center,#F6F4EF_0%,#EAE6DD_88%)]"
         />
       )}
     </div>

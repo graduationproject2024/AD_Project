@@ -44,13 +44,13 @@ export default function AdminQuotesPage() {
     setError(null);
     try {
       const res = await fetch(
-        `/api/admin/quotes?status=${encodeURIComponent(statusFilter)}&search=${encodeURIComponent(search)}`,
+        `/api/admin/quotes?status=${encodeURIComponent(statusFilter)}&search=${encodeURIComponent(search)}&lang=${locale}`,
         { headers: { 'x-admin-token': tok } }
       );
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        setError(data.error || (isAr ? 'رمز الدخول غير صحيح' : 'Unauthorized'));
-        if (res.status === 401 || res.status === 503) setAuthed(false);
+        setError((isAr ? data.errorAr : data.errorEn) || data.error || (isAr ? 'رمز الدخول غير صحيح' : 'Unauthorized'));
+        if (res.status === 401 || res.status === 403 || res.status === 503) setAuthed(false);
       } else {
         setAuthed(true);
         const rows = (data.quotes || []) as AdminQuoteRow[];
@@ -71,11 +71,11 @@ export default function AdminQuotesPage() {
       const res = await fetch('/api/admin/quotes', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
-        body: JSON.stringify({ id, status, adminNotes }),
+        body: JSON.stringify({ id, status, adminNotes, locale }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        setError(data.error || (isAr ? 'تعذر تحديث الطلب.' : 'Failed to update quote row.'));
+        setError((isAr ? data.errorAr : data.errorEn) || data.error || (isAr ? 'تعذر تحديث الطلب.' : 'Failed to update quote row.'));
       } else {
         await loadQuotes();
       }
@@ -106,7 +106,7 @@ export default function AdminQuotesPage() {
           .join(',');
       })
       .join('\n');
-    const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -117,15 +117,12 @@ export default function AdminQuotesPage() {
 
   return (
     <div className="bg-[#F3F1EC] min-h-screen pb-16">
-      <section className="bg-[#1C1E22] text-[#F3F1EC] border-b border-[#383B40] py-10">
+      <section className="border-b border-[#CFCAC0] bg-[#FFFFFF] py-10">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <div>
-            <div className="text-xs font-bold text-[#F27642] flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              <span>{isAr ? 'بوابة إدارة عروض الأسعار' : 'INTERNAL ADMIN QUOTATION PORTAL'}</span>
-            </div>
-            <h1 className="mt-1 text-2xl font-bold">
-              {isAr ? 'متابعة وتحديث طلبات التسعير الواردة' : 'Manage Incoming Quotation Requests'}
+          <div className="border-s-2 border-[#E0521E] ps-4">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1C1E22] flex items-center gap-2.5">
+              <ShieldCheck className="h-5 w-5 text-[#A8360E]" aria-hidden="true" />
+              <span>{isAr ? 'متابعة وتحديث طلبات التسعير الواردة' : 'Manage Incoming Quotation Requests'}</span>
             </h1>
           </div>
         </div>
@@ -244,8 +241,8 @@ export default function AdminQuotesPage() {
                         <div className="text-[#52565E]">{q.delivery_city} {q.project_name ? `· ${q.project_name}` : ''}</div>
                       </div>
                       <div className="font-mono-spec space-y-0.5" dir="ltr">
-                        {q.items.map((it) => (
-                          <div key={it.sku}>{it.sku} ({it.sizeLabel}) × {it.quantity}</div>
+                        {q.items.map((it, idx) => (
+                          <div key={`${it.sku}-${idx}`}>{it.sku} ({it.sizeLabel}) × {it.quantity}</div>
                         ))}
                       </div>
                       <div className="space-y-2">
@@ -278,7 +275,7 @@ export default function AdminQuotesPage() {
                           placeholder={isAr ? 'ملاحظات المراجعة والتسعير...' : 'Internal review notes...'}
                           value={notesDraft[q.id] ?? ''}
                           onChange={(e) => setNotesDraft((prev) => ({ ...prev, [q.id]: e.target.value }))}
-                          className="min-h-[40px] w-full rounded-[2px] border border-[#B8B3A8] bg-[#F3F1EC] px-2.5 text-xs"
+                          className="min-h-[44px] w-full rounded-[2px] border border-[#B8B3A8] bg-[#F3F1EC] px-2.5 text-xs"
                         />
                       </div>
                     </div>

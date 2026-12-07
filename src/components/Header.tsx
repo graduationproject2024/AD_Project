@@ -23,7 +23,7 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#CFCAC0] bg-[#F3F1EC]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[#CFCAC0] bg-[#FFFFFF]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand Start */}
         <Link
@@ -58,10 +58,10 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`inline-flex min-h-[44px] items-center gap-1.5 px-2.5 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 px-2.5 text-sm whitespace-nowrap transition-colors border-b-2 ${
                   active
-                    ? 'border-[#E85D24] text-[#1C1E22] font-semibold'
-                    : 'border-transparent text-[#52565E] hover:text-[#1C1E22] hover:border-[#CFCAC0]'
+                    ? 'border-[#E0521E] text-[#1C1E22] font-semibold'
+                    : 'border-transparent text-[#52565E] font-medium hover:text-[#1C1E22] hover:border-[#CFCAC0]'
                 }`}
               >
                 {item.icon && <Box className="h-4 w-4 text-[#A8360E]" aria-hidden="true" />}
@@ -77,7 +77,7 @@ export function Header() {
             type="button"
             onClick={toggleLocale}
             aria-label={isAr ? 'EN — Switch to English' : 'AR — التبديل إلى العربية'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[2px] border border-[#CFCAC0] bg-white px-2.5 text-xs font-semibold text-[#1C1E22] hover:border-[#383B40] cursor-pointer"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[2px] border border-[#CFCAC0] bg-[#F6F4EF] px-2.5 text-xs font-semibold text-[#1C1E22] hover:border-[#383B40] cursor-pointer"
           >
             <Globe className="h-4 w-4 text-[#A8360E]" aria-hidden="true" />
             <span>{isAr ? 'EN' : 'AR'}</span>
@@ -87,7 +87,7 @@ export function Header() {
             type="button"
             onClick={() => setBasketOpen(true)}
             aria-label={isAr ? `${basket.length} — سلة طلب التسعير` : `${basket.length} — Open quotation basket`}
-            className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[2px] border border-[#CFCAC0] bg-white px-2.5 text-xs font-semibold text-[#1C1E22] hover:border-[#383B40] cursor-pointer"
+            className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[2px] border border-[#CFCAC0] bg-[#F6F4EF] px-2.5 text-xs font-semibold text-[#1C1E22] hover:border-[#383B40] cursor-pointer"
           >
             <ShoppingBag className="h-4 w-4 text-[#1C1E22]" aria-hidden="true" />
             <span className="font-mono-spec">{basket.length}</span>
@@ -105,7 +105,7 @@ export function Header() {
             onClick={() => setDrawerOpen(!drawerOpen)}
             aria-expanded={drawerOpen}
             aria-label={isAr ? 'فتح القائمة' : 'Toggle menu'}
-            className="inline-flex lg:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#CFCAC0] bg-white text-[#1C1E22] cursor-pointer"
+            className="inline-flex lg:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#CFCAC0] bg-[#F6F4EF] text-[#1C1E22] cursor-pointer"
           >
             {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -114,27 +114,35 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {drawerOpen && (
-        <div className="lg:hidden border-t border-[#CFCAC0] bg-[#F3F1EC] px-4 py-4 space-y-1">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setDrawerOpen(false)}
-              className="flex min-h-[44px] items-center justify-between border-b border-[#CFCAC0]/60 px-2 text-base font-medium text-[#1C1E22]"
-            >
-              <span>{isAr ? item.ar : item.en}</span>
-            </Link>
-          ))}
+        <nav
+          aria-label={isAr ? 'قائمة الجوال' : 'Mobile navigation'}
+          className="border-t border-[#CFCAC0] bg-white px-4 py-4 lg:hidden space-y-1"
+        >
+          {navItems.map((item) => {
+            const active = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setDrawerOpen(false)}
+                className={`flex min-h-[44px] items-center justify-between border-b border-[#EFECE6] px-2 text-sm ${
+                  active ? 'font-bold text-[#A8360E]' : 'font-medium text-[#1C1E22]'
+                }`}
+              >
+                <span>{isAr ? item.ar : item.en}</span>
+              </Link>
+            );
+          })}
           <div className="pt-3">
             <Link
               href="/quote"
               onClick={() => setDrawerOpen(false)}
               className="flex min-h-[44px] w-full items-center justify-center rounded-[4px] bg-[#E85D24] px-4 text-sm font-bold text-[#1C1E22]"
             >
-              {isAr ? 'اطلب عرض سعر الآن' : 'Request Quotation'}
+              {isAr ? 'اطلب عرض سعر' : 'Request Quote'}
             </Link>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

@@ -11,9 +11,25 @@
     "concrete_material": "cement",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 872,
-    "bytes": 95332,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 1146,
+    "triangles": 1544,
+    "bytes": 12280,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.05,
+      "max_z": 0.05001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.10001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-hollow-15x20x40",
@@ -27,9 +43,25 @@
     "concrete_material": "cement",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 872,
-    "bytes": 95332,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 1506,
+    "triangles": 2040,
+    "bytes": 14864,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.075,
+      "max_z": 0.07501,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.15001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-hollow-20x20x40",
@@ -43,9 +75,25 @@
     "concrete_material": "cement",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 872,
-    "bytes": 95332,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 1450,
+    "triangles": 1944,
+    "bytes": 14964,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-hollow-25x20x40",
@@ -59,9 +107,25 @@
     "concrete_material": "cement",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 872,
-    "bytes": 95304,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 1458,
+    "triangles": 1944,
+    "bytes": 14740,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.125,
+      "max_z": 0.12499,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.24999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-hollow-30x20x40",
@@ -75,9 +139,25 @@
     "concrete_material": "cement",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 872,
-    "bytes": 95332,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 1440,
+    "triangles": 1944,
+    "bytes": 14564,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.15,
+      "max_z": 0.14999,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.29999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-solid-10x20x40",
@@ -91,9 +171,25 @@
     "concrete_material": "cement",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 188,
-    "bytes": 21452,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 514,
+    "triangles": 668,
+    "bytes": 6296,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.05,
+      "max_z": 0.05001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.10001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-solid-15x20x40",
@@ -107,9 +203,25 @@
     "concrete_material": "cement",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 188,
-    "bytes": 21452,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 882,
+    "triangles": 1164,
+    "bytes": 9136,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.075,
+      "max_z": 0.07501,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.15001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-solid-20x20x40",
@@ -123,9 +235,25 @@
     "concrete_material": "cement",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 188,
-    "bytes": 21452,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 816,
+    "triangles": 1068,
+    "bytes": 8796,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-insulated-white-20x20x40",
@@ -139,9 +267,26 @@
     "concrete_material": "cement",
     "insulation_material": "eps-white",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194348,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 3232,
+    "triangles": 4516,
+    "bytes": 29716,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-insulated-white-25x20x40",
@@ -155,9 +300,26 @@
     "concrete_material": "cement",
     "insulation_material": "eps-white",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194320,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 3234,
+    "triangles": 4516,
+    "bytes": 30260,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.125,
+      "max_z": 0.12499,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.24999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-insulated-white-30x20x40",
@@ -171,9 +333,26 @@
     "concrete_material": "cement",
     "insulation_material": "eps-white",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194348,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 3232,
+    "triangles": 4516,
+    "bytes": 30496,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.15,
+      "max_z": 0.14999,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.29999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-insulated-jafali-25x20x40",
@@ -187,9 +366,26 @@
     "concrete_material": "cement",
     "insulation_material": "xps-blue",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194320,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 3234,
+    "triangles": 4516,
+    "bytes": 30260,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.125,
+      "max_z": 0.12499,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.24999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-insulated-jafali-30x20x40",
@@ -203,9 +399,26 @@
     "concrete_material": "cement",
     "insulation_material": "xps-blue",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194348,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 3232,
+    "triangles": 4516,
+    "bytes": 30492,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.15,
+      "max_z": 0.14999,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.29999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-eight-hole-20x20x40",
@@ -219,9 +432,25 @@
     "concrete_material": "cement",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 2012,
-    "bytes": 218456,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 3760,
+    "triangles": 5324,
+    "bytes": 31708,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-hollow-10x20x40",
@@ -235,9 +464,25 @@
     "concrete_material": "volcanic",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 872,
-    "bytes": 95336,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 1146,
+    "triangles": 1544,
+    "bytes": 12580,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.05,
+      "max_z": 0.05001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.10001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-hollow-15x20x40",
@@ -251,9 +496,25 @@
     "concrete_material": "volcanic",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 872,
-    "bytes": 95336,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 1074,
+    "triangles": 1448,
+    "bytes": 11784,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.075,
+      "max_z": 0.07501,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.15001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-hollow-20x20x40",
@@ -267,9 +528,25 @@
     "concrete_material": "volcanic",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 872,
-    "bytes": 95336,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 1082,
+    "triangles": 1448,
+    "bytes": 11900,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-hollow-25x20x40",
@@ -283,9 +560,25 @@
     "concrete_material": "volcanic",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 872,
-    "bytes": 95308,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 1090,
+    "triangles": 1448,
+    "bytes": 11980,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.125,
+      "max_z": 0.12499,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.24999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-hollow-30x20x40",
@@ -299,9 +592,25 @@
     "concrete_material": "volcanic",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 872,
-    "bytes": 95336,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 1072,
+    "triangles": 1448,
+    "bytes": 11812,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.15,
+      "max_z": 0.14999,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.29999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-solid-10x20x40",
@@ -315,9 +624,25 @@
     "concrete_material": "volcanic",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 188,
-    "bytes": 21456,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 514,
+    "triangles": 668,
+    "bytes": 6348,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.05,
+      "max_z": 0.05001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.10001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-solid-15x20x40",
@@ -331,9 +656,25 @@
     "concrete_material": "volcanic",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 188,
-    "bytes": 21456,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 450,
+    "triangles": 572,
+    "bytes": 5956,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.075,
+      "max_z": 0.07501,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.15001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-insulated-white-20x20x40",
@@ -347,9 +688,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "eps-white",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194352,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 2864,
+    "triangles": 4020,
+    "bytes": 26828,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-insulated-white-25x20x40",
@@ -363,9 +721,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "eps-white",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194324,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 2866,
+    "triangles": 4020,
+    "bytes": 27324,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.125,
+      "max_z": 0.12499,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.24999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-insulated-white-30x20x40",
@@ -379,9 +754,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "eps-white",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194352,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 2864,
+    "triangles": 4020,
+    "bytes": 27568,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.15,
+      "max_z": 0.14999,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.29999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-insulated-jafali-20x20x40",
@@ -395,9 +787,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "xps-blue",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194352,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 2864,
+    "triangles": 4020,
+    "bytes": 26832,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-insulated-jafali-25x20x40",
@@ -411,9 +820,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "xps-blue",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194324,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 2866,
+    "triangles": 4020,
+    "bytes": 27312,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.125,
+      "max_z": 0.12499,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.24999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-insulated-jafali-30x20x40",
@@ -427,9 +853,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "xps-blue",
     "has_exploded_core": true,
-    "triangles": 1780,
-    "bytes": 194352,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 2864,
+    "triangles": 4020,
+    "bytes": 27568,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.15,
+      "max_z": 0.14999,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.29999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-eight-hole-20x20x40",
@@ -443,9 +886,25 @@
     "concrete_material": "volcanic",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 2012,
-    "bytes": 218460,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 3392,
+    "triangles": 4828,
+    "bytes": 28972,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-ribbed-white-20x20x40",
@@ -459,9 +918,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "eps-white",
     "has_exploded_core": true,
-    "triangles": 1636,
-    "bytes": 178804,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 4048,
+    "triangles": 5276,
+    "bytes": 37996,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-ribbed-white-25x20x40",
@@ -475,9 +951,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "eps-white",
     "has_exploded_core": true,
-    "triangles": 1636,
-    "bytes": 178776,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 4048,
+    "triangles": 5276,
+    "bytes": 37884,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.125,
+      "max_z": 0.12499,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.24999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-ribbed-white-30x20x40",
@@ -491,9 +984,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "eps-white",
     "has_exploded_core": true,
-    "triangles": 1636,
-    "bytes": 178808,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 4048,
+    "triangles": 5276,
+    "bytes": 38056,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.15,
+      "max_z": 0.14999,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.29999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-ribbed-blue-20x20x40",
@@ -507,9 +1017,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "xps-blue",
     "has_exploded_core": true,
-    "triangles": 1636,
-    "bytes": 178804,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 4048,
+    "triangles": 5276,
+    "bytes": 37996,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-ribbed-blue-25x20x40",
@@ -523,9 +1050,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "xps-blue",
     "has_exploded_core": true,
-    "triangles": 1636,
-    "bytes": 178776,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 4048,
+    "triangles": 5276,
+    "bytes": 37888,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.125,
+      "max_z": 0.12499,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.24999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-ribbed-blue-30x20x40",
@@ -539,9 +1083,26 @@
     "concrete_material": "volcanic",
     "insulation_material": "xps-blue",
     "has_exploded_core": true,
-    "triangles": 1636,
-    "bytes": 178808,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody",
+      "InsulationCore"
+    ],
+    "vertices": 4048,
+    "triangles": 5276,
+    "bytes": 38064,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.15,
+      "max_z": 0.14999,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.29999
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-u-plumbing-20x20x40",
@@ -555,9 +1116,25 @@
     "concrete_material": "volcanic",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 76,
-    "bytes": 9356,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 248,
+    "triangles": 308,
+    "bytes": 3964,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "cement-u-plumbing-20x20x40",
@@ -571,9 +1148,25 @@
     "concrete_material": "cement",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 76,
-    "bytes": 9352,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 248,
+    "triangles": 308,
+    "bytes": 3960,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.1,
+      "max_z": 0.10001,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.20001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   },
   {
     "slug": "volcanic-six-hole-15x20x40",
@@ -584,11 +1177,27 @@
       "width": 0.15
     },
     "geometry_type": "6hole",
-    "concrete_material": "volcanic",
+    "concrete_material": "volcanic-ash",
     "insulation_material": null,
     "has_exploded_core": false,
-    "triangles": 404,
-    "bytes": 44788,
-    "method": "Hybrid Photo-Derived PBR + Dimension-Accurate Multi-Cavity Parametric Reconstruction"
+    "nodes": [
+      "ConcreteBody"
+    ],
+    "vertices": 2304,
+    "triangles": 3236,
+    "bytes": 21008,
+    "draco": true,
+    "bbox_gltf_m": {
+      "min_x": -0.2,
+      "max_x": 0.2,
+      "min_y": 0.0,
+      "max_y": 0.20001,
+      "min_z": -0.075,
+      "max_z": 0.07501,
+      "length": 0.4,
+      "height": 0.20001,
+      "width": 0.15001
+    },
+    "method": "Blender 4.3 bmesh + WeightedNormals + 11cm Box-UV + KHR_draco_mesh_compression"
   }
 ]

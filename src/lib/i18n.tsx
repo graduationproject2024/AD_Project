@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 export type Locale = 'ar' | 'en';
 
@@ -20,6 +20,7 @@ interface AppContextValue {
   setLocale: (loc: Locale) => void;
   toggleLocale: () => void;
   isRtl: boolean;
+  hydrated: boolean;
   basket: QuoteBasketItem[];
   basketOpen: boolean;
   setBasketOpen: (open: boolean) => void;
@@ -54,6 +55,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>('ar');
   const [basket, setBasket] = useState<QuoteBasketItem[]>([]);
   const [basketOpen, setBasketOpen] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     try {
@@ -78,10 +80,46 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
     } catch {
       // Ignore storage access errors
+    } finally {
+      setHydrated(true);
     }
+
+    const handleStorageSync = (e: StorageEvent) => {
+      try {
+        if (e.key === 'ad-quote-basket') {
+          if (!e.newValue) {
+            setBasket([]);
+            return;
+          }
+          const parsed = JSON.parse(e.newValue);
+          if (Array.isArray(parsed)) {
+            setBasket(parsed.filter(isValidStoredBasketItem));
+          }
+        } else if (e.key === 'ad-locale' && (e.newValue === 'ar' || e.newValue === 'en')) {
+          setLocaleState(e.newValue);
+          document.documentElement.lang = e.newValue;
+          document.documentElement.dir = e.newValue === 'ar' ? 'rtl' : 'ltr';
+        }
+      } catch {
+        // Ignore malformed external storage mutations
+      }
+    };
+
+    window.addEventListener('storage', handleStorageSync);
+    return () => window.removeEventListener('storage', handleStorageSync);
   }, []);
 
-  const setLocale = (loc: Locale) => {
+  // Persist basket updates cleanly outside React state updater functions
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem('ad-quote-basket', JSON.stringify(basket));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [basket, hydrated]);
+
+  const setLocale = useCallback((loc: Locale) => {
     setLocaleState(loc);
     try {
       window.localStorage.setItem('ad-locale', loc);
@@ -90,58 +128,41 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage errors
     }
-  };
+  }, []);
 
-  const toggleLocale = () => setLocale(locale === 'ar' ? 'en' : 'ar');
+  const toggleLocale = useCallback(() => {
+    setLocale(locale === 'ar' ? 'en' : 'ar');
+  }, [locale, setLocale]);
 
-  const saveStorage = (next: QuoteBasketItem[]) => {
-    try {
-      window.localStorage.setItem('ad-quote-basket', JSON.stringify(next));
-    } catch {
-      // Ignore storage errors
-    }
-  };
-
-  const addToBasket = (item: Omit<QuoteBasketItem, 'quantity'>, qty = 500, openDrawer = true) => {
+  const addToBasket = useCallback((item: Omit<QuoteBasketItem, 'quantity'>, qty = 500, openDrawer = true) => {
     const cleanQty = Number.isFinite(qty) ? Math.max(1, Math.min(1_000_000, Math.round(qty))) : 500;
     const safePhoto = item.photo.startsWith('/media/') ? item.photo : '/media/logos/dahlawi-logo.png';
     setBasket((prev) => {
       const existing = prev.find((b) => b.sku === item.sku);
-      const next = existing
+      return existing
         ? prev.map((b) =>
             b.sku === item.sku
               ? { ...b, quantity: Math.min(1_000_000, b.quantity + cleanQty) }
               : b
           )
         : [...prev, { ...item, photo: safePhoto, quantity: cleanQty }];
-      saveStorage(next);
-      return next;
     });
     if (openDrawer) setBasketOpen(true);
-  };
+  }, []);
 
-  const updateBasketQty = (sku: string, qty: number) => {
+  const updateBasketQty = useCallback((sku: string, qty: number) => {
     if (!Number.isFinite(qty)) return;
     const clamped = Math.max(1, Math.min(1_000_000, Math.round(qty)));
-    setBasket((prev) => {
-      const next = prev.map((b) => (b.sku === sku ? { ...b, quantity: clamped } : b));
-      saveStorage(next);
-      return next;
-    });
-  };
+    setBasket((prev) => prev.map((b) => (b.sku === sku ? { ...b, quantity: clamped } : b)));
+  }, []);
 
-  const removeFromBasket = (sku: string) => {
-    setBasket((prev) => {
-      const next = prev.filter((b) => b.sku !== sku);
-      saveStorage(next);
-      return next;
-    });
-  };
+  const removeFromBasket = useCallback((sku: string) => {
+    setBasket((prev) => prev.filter((b) => b.sku !== sku));
+  }, []);
 
-  const clearBasket = () => {
+  const clearBasket = useCallback(() => {
     setBasket([]);
-    saveStorage([]);
-  };
+  }, []);
 
   const totalBlocks = basket.reduce((sum, i) => sum + i.quantity, 0);
 
@@ -152,6 +173,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setLocale,
         toggleLocale,
         isRtl: locale === 'ar',
+        hydrated,
         basket,
         basketOpen,
         setBasketOpen,

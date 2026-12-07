@@ -239,7 +239,7 @@ export const VOLCANIC_FAMILIES: ProductFamily[] = [
     applicationsEn: ['Modern residential partitions & infill walls'],
     mainPhoto: '/media/products/volcanic-six-hole-main.webp',
     galleryPhotos: ['/media/products/volcanic-six-hole-main.webp'],
-    concreteMaterial: 'volcanic',
+    concreteMaterial: 'volcanic-ash',
     hasExplodedCore: false,
     variants: [
       { sku: 'AD-C01-15', sizeLabel: '15×20×40', widthCm: 15, heightCm: 20, lengthCm: 40, faceSizeMm: '150×200×400 mm', dryDensityKgM3: null, compressiveStrengthMpa: null, fireResistanceHours: null, weightKg: null, absorptionPct: null, thermalUValue: null, glbModel: '/models/volcanic-six-hole-15x20x40.glb', pdfPage: null, verificationStatus: 'CLIENT_CONFIRMATION_REQUIRED', noteAr: 'منتج إطلاق جديد موثق في نص الفيلم التعريفي وصور المصنع؛ المواصفات المخبرية النهائية قيد التوثيق في الكتالوج.', noteEn: 'New release documented in official factory film script & factory photo; full lab table pending PDF update.' },

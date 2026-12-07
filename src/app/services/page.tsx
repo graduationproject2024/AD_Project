@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Sliders, Truck, Factory, ShieldCheck, ArrowLeft, ArrowRight, Box, Calculator } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Box, Calculator } from 'lucide-react';
 import { useApp } from '@/lib/i18n';
 import { COMPANY_INFO } from '@/data/company';
 
@@ -13,147 +13,170 @@ export default function ServicesPage() {
 
   const pillars = [
     {
-      icon: Factory,
-      code: 'SRV-01',
+      code: '01',
       titleAr: 'التوريد للمشاريع الكبرى والتنموية',
-      titleEn: 'High-Capacity Mega-Project Supply',
+      titleEn: 'High-Capacity Project Supply',
       descAr:
-        'تغطية احتياجات المشاريع السكنية والفندقية والتعليمية في المدينة المنورة وكافة مناطق المملكة بطاقة إنتاجية تصل إلى 50,000 بلوك يومياً مع جدول توريد منتظم وموثوق.',
+        'تغطية احتياجات المشاريع السكنية والتجارية والصناعية والحكومية ومشاريع البنية التحتية بطاقة إنتاجية تصل إلى 50,000 بلوك يومياً مع جدول توريد منتظم.',
       descEn:
-        'Scheduled high-volume supply for residential, hospitality, and Ministry projects across Saudi Arabia backed by an automated capacity of up to 50,000 blocks per day.',
+        'Scheduled high-volume supply for residential, commercial, industrial, government, and infrastructure works backed by 50,000 blocks/day automated plant capacity.',
       metaAr: 'طاقة إنتاجية: 50,000 بلوك/يوم',
       metaEn: 'Capacity: 50,000 blocks/day',
     },
     {
-      icon: Sliders,
-      code: 'SRV-02',
+      code: '02',
       titleAr: 'التصنيع حسب المواصفات الفنية الخاصة',
-      titleEn: 'Custom Engineering & Tender Specifications',
+      titleEn: 'Custom Specification Manufacturing',
       descAr:
-        'تنفيذ مقاسات وكثافات ومقاومات ضغط مخصصة وفق كراسات الشروط والمواصفات المعتمدة للمقاولين والجهات الاستشارية، متوافقة مع متطلبات الهيئة السعودية للمواصفات SASO وكود البناء السعودي.',
+        'إمكانية تصنيع المنتجات وفق المواصفات الفنية ومتطلبات العملاء وكراسات الشروط المعتمدة، بما يطابق معايير الهيئة السعودية للمواصفات والمقاييس والجودة (SASO).',
       descEn:
-        'Custom batch formulations, dimensions, and compressive strength grades manufactured to contractor tender specifications and SASO / Saudi Building Code (SBC) standards.',
-      metaAr: 'العمل وفق مواصفات SASO و SBC',
-      metaEn: 'Aligned with SASO & SBC',
+        'Custom concrete mixes, sizes, and compressive strength grades engineered to tender specifications in full compliance with SASO standards.',
+      metaAr: 'مطابق لمواصفات SASO',
+      metaEn: 'SASO Compliant Production',
     },
     {
-      icon: Truck,
-      code: 'SRV-03',
+      code: '03',
       titleAr: 'النقل المباشر بأسطول الشاحنات المزودة بالرافعات',
       titleEn: 'Direct Crane-Truck Fleet Delivery',
       descAr:
-        'خدمة توصيل وتنزيل ميدانية مباشرة إلى مواقع العمل عبر أسطول شاحنات المصنع المجهز بالرافعات، مع تحميل منظم على طبليات لضمان سلامة المنتج وتقليل الفاقد في الموقع.',
+        'خدمة توصيل وتنزيل ميدانية مباشرة إلى مواقع العمل عبر أسطول شاحنات المصنع المجهز بالرافعات، مع التحميل المنظم على طبليات لضمان سلامة المنتج.',
       descEn:
-        'Palletized site delivery and hydraulic crane unloading directly to project sites via our company fleet, reducing handling damage and site delays.',
+        'Palletized site delivery and hydraulic crane unloading directly to project jobsites across Al-Madinah and Saudi regions.',
       metaAr: 'تفريغ ميداني بالرافعات',
-      metaEn: 'On-site Crane Unloading',
+      metaEn: 'On-Site Crane Unloading',
     },
     {
-      icon: ShieldCheck,
-      code: 'SRV-04',
-      titleAr: 'الاستشارات الفنية واختبارات الجودة والعزل',
-      titleEn: 'Technical Consultation & QA Verification',
+      code: '04',
+      titleAr: 'الاستشارات الهندسية وفحوصات الجودة',
+      titleEn: 'Engineering Advisory & Quality Testing',
       descAr:
-        'دعم المهندسين والمكاتب الاستشارية في اختيار البلوك البركاني أو المعزول بشرائح البوليسترين (الأبيض/الأزرق) الأنسب لمعامل الانتقال الحراري U-Value ومقاومة الحريق.',
+        'دعم المهندسين والمقاولين في اختيار مقاسات البلوك الأسمنتي والبركاني والعازل بالشرائح والساندويش المضلّع وفق متطلبات العزل ومقاومة الأحمال.',
       descEn:
-        'Engineering advisory for selecting volcanic scoria or EPS/XPS insulated block assemblies matched to target U-Value thermal transmittance, structural load, and fire ratings.',
-      metaAr: 'معتمد ISO 41001 · 14001 · 45001',
-      metaEn: 'ISO 41001/14001/45001 Certified',
+        'Technical assistance helping architects and contractors select structural concrete, volcanic scoria, and dovetail sandwich blocks aligned to project requirements.',
+      metaAr: 'ISO 41001 · 14001 · 45001',
+      metaEn: 'ISO 41001 · 14001 · 45001',
     },
   ];
 
   const workflow = [
     {
       step: '01',
-      ar: 'مراجعة الكميات والمقاسات الهندسية (مع المعرض 3D ومقارنة الأوزان)',
-      en: 'Specification & quantity take-off using the 3D Showroom & comparison matrix',
+      ar: 'تحديد الأصناف والمقاسات والكميات التقديرية عبر المعرض ثلاثي الأبعاد أو جدول المقارنة.',
+      en: 'Specify block families, dimensions, and estimated quantities using our 3D Showroom and Comparison tools.',
     },
     {
       step: '02',
-      ar: 'إصدار عرض سعر رسمي ومفصل برقم مرجعي لجدول المشاريع',
-      en: 'Formal itemized quotation issued with tracking reference ID',
+      ar: 'إرسال طلب عرض سعر رسمي واستلام الرقم المرجعي الفوري للمتابعة.',
+      en: 'Submit a structured quotation request and receive an instant tracking reference ID.',
     },
     {
       step: '03',
-      ar: 'تخصيص خطوط الإنتاج الآلية وإجراء فحوصات الضغط والأبعاد',
-      en: 'Automated production scheduling and laboratory MPa & dimensional checks',
+      ar: 'جدولة خطوط الإنتاج الآلية وتطبيق اختبارات الضغط والأبعاد لكل دفعة.',
+      en: 'Automated production line allocation with laboratory compressive strength and dimensional checks.',
     },
     {
       step: '04',
-      ar: 'التعبئة على طبليات والجدولة اليومية للتوريد إلى موقع المشروع',
-      en: 'Strapped pallet dispatch and coordinated crane-truck site delivery',
+      ar: 'التحميل على طبليات والتوصيل المنتظم إلى موقع المشروع حسب المواعيد المحددة.',
+      en: 'Palletized staging and scheduled crane-truck delivery to your project site.',
     },
   ];
 
   return (
-    <div className="bg-[#F3F1EC] min-h-screen pb-16">
-      <section className="bg-[#1C1E22] text-[#F3F1EC] border-b border-[#383B40] py-12">
+    <div className="bg-[#F3F1EC] min-h-screen text-[#1C1E22]">
+      {/* Daylight Architectural Masthead */}
+      <section className="border-b border-[#CFCAC0] bg-[#FFFFFF] py-12 sm:py-16">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-          <div className="text-xs font-bold text-[#F27642]">
-            {isAr ? 'خدمات المصنع والتوريد الهندسي' : 'INDUSTRIAL SERVICES & PROJECT SUPPLY'}
+          <div className="max-w-3xl border-s-2 border-[#E0521E] ps-5">
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#1C1E22]">
+              {isAr ? 'الخدمات الصناعية والتوريد للمشاريع والمقاولين' : 'Industrial Supply, Custom Manufacturing & Logistics'}
+            </h1>
+            <p className="mt-3 text-base text-[#52565E] leading-[1.78]">
+              {isAr
+                ? 'نوفّر حلولاً موثوقة تلبي احتياجات المشاريع من مرحلة التوريد والتصنيع حسب المواصفات وحتى التنزيل في الموقع.'
+                : 'Reliable project solutions spanning custom technical manufacturing, laboratory quality assurance, and crane-truck site delivery.'}
+            </p>
           </div>
-          <h1 className="mt-1 text-3xl sm:text-4xl font-bold">
-            {isAr ? 'الخدمات الصناعية واللوجستية للمشاريع والمقاولين' : 'End-to-End Supply, Custom Specs & Logistics'}
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#C5C2BA]">
-            {isAr
-              ? 'من الدراسة الفنية وتحديد العزل الحراري المناسب حتى التصنيع الآلي والتنزيل بالرافعات في موقع المشروع في جميع أنحاء المملكة.'
-              : 'From technical thermal consultation and custom batch specification through automated production and crane-truck site unloading.'}
-          </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1360px] px-4 pt-10 sm:px-6 lg:px-8 space-y-12">
-        {/* Core Service Pillars */}
-        <section className="grid gap-6 md:grid-cols-2">
-          {pillars.map((p) => {
-            const Icon = p.icon;
-            return (
-              <div key={p.code} className="border border-[#CFCAC0] bg-white p-6 flex flex-col justify-between gap-4">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold text-[#A8360E] font-mono-spec">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                      {p.code}
-                    </span>
-                    <span className="rounded-[2px] bg-[#E5E1D8] px-2.5 py-1 text-[11px] font-semibold text-[#1C1E22]">
-                      {isAr ? p.metaAr : p.metaEn}
-                    </span>
-                  </div>
-                  <h2 className="text-xl font-bold text-[#1C1E22]">{isAr ? p.titleAr : p.titleEn}</h2>
-                  <p className="text-sm leading-relaxed text-[#52565E]">{isAr ? p.descAr : p.descEn}</p>
-                </div>
+      {/* Open Editorial Pillars Grid */}
+      <section className="py-16 sm:py-20 bg-[#F3F1EC]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 grid gap-x-10 gap-y-10 md:grid-cols-2">
+          {pillars.map((p) => (
+            <div key={p.code} className="border-b border-[#CFCAC0] pb-6 space-y-3">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="font-mono-spec text-xs font-bold text-[#A8360E]" dir="ltr">
+                  {p.code}
+                </span>
+                <span className="text-xs font-semibold text-[#5A5E66]">
+                  {isAr ? p.metaAr : p.metaEn}
+                </span>
               </div>
-            );
-          })}
-        </section>
-
-        {/* Supply Workflow */}
-        <section className="border border-[#383B40] bg-[#1C1E22] text-[#F3F1EC] p-6 sm:p-8">
-          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <div className="text-xs font-bold text-[#F27642]">
-                {isAr ? 'مسار التعاقد والتوريد' : 'EXECUTION WORKFLOW'}
-              </div>
-              <h2 className="mt-1 text-2xl font-bold">
-                {isAr ? 'آلية تلبية طلبات المشاريع من التسعير حتى الموقع' : 'Project Fulfillment from Quote to Jobsite'}
+              <h2 className="text-xl font-bold text-[#1C1E22]">
+                {isAr ? p.titleAr : p.titleEn}
               </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-[#52565E]">
+                {isAr ? p.descAr : p.descEn}
+              </p>
             </div>
-            <div className="font-mono-spec text-xs text-[#C5C2BA]" dir="ltr">
+          ))}
+        </div>
+      </section>
+
+      {/* Team Service Commitments (PDF p.3) + Logistics Photo */}
+      <section className="py-16 sm:py-20 bg-[#FFFFFF] border-t border-[#CFCAC0]/60">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <h2 className="text-2xl font-bold text-[#1C1E22]">
+              {isAr ? 'التزامات فريقنا في الخدمة والتسليم' : 'Our Service & Delivery Commitments'}
+            </h2>
+            <ul className="divide-y divide-[#CFCAC0] border-y border-[#CFCAC0]">
+              {COMPANY_INFO.teamServiceBenefits.map((b, i) => (
+                <li key={b.en} className="flex items-baseline gap-4 py-3 text-sm sm:text-base text-[#1C1E22]">
+                  <span className="font-mono-spec text-xs font-semibold text-[#A8360E]" dir="ltr">
+                    0{i + 1}
+                  </span>
+                  <span>{isAr ? b.ar : b.en}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-6">
+            <img
+              src="/media/gallery/06-fleet-dispatch.jpg"
+              alt={isAr ? 'تحميل وتوصيل المنتجات بأسطول المصنع' : 'Company crane-truck fleet dispatch'}
+              className="aspect-[16/10] w-full object-cover bg-[#EFECE6]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Supply Workflow */}
+      <section className="py-16 sm:py-20 bg-[#EFECE6] border-t border-[#CFCAC0]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-[#CFCAC0] pb-5">
+            <h2 className="text-2xl font-bold text-[#1C1E22]">
+              {isAr ? 'آلية تنفيذ الطلبات من التسعير حتى التسليم' : 'Project Execution Workflow'}
+            </h2>
+            <div className="font-mono-spec text-xs text-[#5A5E66]" dir="ltr">
               MODON AL-MADINAH · {COMPANY_INFO.phones.join(' · ')}
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {workflow.map((w) => (
-              <div key={w.step} className="border border-[#383B40] bg-[#2B2E33] p-5">
-                <div className="font-mono-spec text-lg font-bold text-[#F27642]">{w.step}</div>
-                <p className="mt-2 text-sm leading-relaxed text-[#F3F1EC]">{isAr ? w.ar : w.en}</p>
+              <div key={w.step} className="border-b border-[#CFCAC0] pb-4">
+                <div className="font-mono-spec text-base font-bold text-[#A8360E]" dir="ltr">
+                  {w.step}
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-[#1C1E22]">
+                  {isAr ? w.ar : w.en}
+                </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3 border-t border-[#383B40] pt-6">
+          <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/quote"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] bg-[#E85D24] px-6 text-sm font-bold text-[#1C1E22] hover:bg-[#D44E19]"
@@ -163,21 +186,21 @@ export default function ServicesPage() {
             </Link>
             <Link
               href="/showroom"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-[#C5C2BA] px-5 text-sm font-semibold text-[#F3F1EC] hover:bg-[#2B2E33]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-[#383B40] bg-white px-5 text-sm font-semibold text-[#1C1E22] hover:bg-[#F6F4EF]"
             >
-              <Box className="h-4 w-4 text-[#F27642]" aria-hidden="true" />
+              <Box className="h-4 w-4 text-[#A8360E]" aria-hidden="true" />
               <span>{isAr ? 'معاينة النماذج ثلاثية الأبعاد' : 'Inspect 3D Blocks'}</span>
             </Link>
             <Link
               href="/compare"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-[#C5C2BA] px-5 text-sm font-semibold text-[#F3F1EC] hover:bg-[#2B2E33]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-[#B8B3A8] bg-white px-5 text-sm font-semibold text-[#1C1E22] hover:bg-[#F6F4EF]"
             >
-              <Calculator className="h-4 w-4 text-[#F27642]" aria-hidden="true" />
+              <Calculator className="h-4 w-4 text-[#A8360E]" aria-hidden="true" />
               <span>{isAr ? 'جدول المقارنة الفنية' : 'Technical Comparison'}</span>
             </Link>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

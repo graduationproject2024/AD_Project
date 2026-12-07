@@ -1,300 +1,292 @@
-# DESIGN.md — Anas Al-Dahlawi Cement & Volcanic Products Factory
-# نظام التصميم المعتمد — مصنع أنس الدهلوي للمنتجات الأسمنتية والبركانية
+# DESIGN.md — Anas Al-Dahlawi Cement & Volcanic Products Factory (V2)
+# نظام التصميم المعتمد (الإصدار الثاني) — مصنع أنس الدهلوي للمنتجات الأسمنتية والبركانية
 
-- **Status**: Approved Phase 05 Visual & Design System Source of Truth
-- **Creative Direction**: **Monumental Materiality & Precision 3D** (*المعمار البازلتي والدقة الصناعية*) — Unified synthesis of Concepts A, B, and C (see [CREATIVE_DIRECTION.md](./CREATIVE_DIRECTION.md))
+- **Status**: **APPROVED V2 DESIGN SYSTEM SOURCE OF TRUTH** (Supersedes V1 `DESIGN.md`)
+- **Creative Direction**: **Daylight Architectural Editorial & Studio 3D** (*التحرير المعماري النهاري ومنصة العرض*) — Direction 1 (`95.5/100`) in [CREATIVE_DIRECTION_V2.md](./CREATIVE_DIRECTION_V2.md)
 - **Token Dictionary**: [DESIGN_TOKENS.json](./DESIGN_TOKENS.json)
-- **Facility**: Al-Madinah Industrial City (MODON), Kingdom of Saudi Arabia (`Dahlawi.sa` / `Info@Dahlawi.sa`)
+- **Official Brand Identity**: **مصنع أنس الدهلوي للمنتجات الأسمنتية والبركانية** (`Anas Al-Dahlawi Cement & Volcanic Products Factory`)
+- **Official Slogan**: **نصنع مستقبلاً أفضل** (*Building a Better Future*)
+- **Facility**: Al-Madinah Industrial City (MODON), Street No. 87, Building 7296, Al-Madinah Al-Munawwarah 42525, KSA (`Dahlawi.sa` · `Info@Dahlawi.sa`)
 
 ---
 
-## 1. Visual Identity & Brand Principles
+## 1. Visual Philosophy & Brand Identity Rules
 
-- **Subject & Core Audiences**:
-  - **Primary**: Saudi civil/structural engineers, architectural specifiers, MEP thermal compliance offices (`SBC 601/602`, `SASO 2856/2875`), and MODON / Vision 2030 commercial & infrastructure contractors.
-  - **Secondary**: Private villa/building developers in Al-Madinah and the Western Region comparing Harrat Rahat volcanic scoria blocks (*البلوك البركاني*) and EPS-insulated thermal blocks against conventional concrete.
-- **Core Studio Principles**:
-  1. **Cast-in-Place Authority**: Surfaces behave like architectural formwork—crisp `0px–4px` rectilinear geometry, exposed `1px` structural grid hairlines, and flat mineral surface contrast instead of rounded soft-shadow SaaS cards.
-  2. **Daylight Laboratory Clarity + Foundry Gravity**: 65% light architectural concrete (`#F3F1EC` / `#E5E1D8`) keeps technical specs, MTR downloads, and jobsite mobile reading effortless; 35% deep graphite basalt (`#1C1E22` / `#2B2E33`) anchors monumental storytelling, plant telemetry, and the 3D specimen stage.
-  3. **Silo-Stripe Accent Restraint**: Terracotta Orange (`#E0521E` / `#E85D24`) is never used as a background wash or decorative gradient. It appears solely for primary CTAs, structural axis lines, active block selection markers, and 3D thermal section planes.
-  4. **First-Class Bilingual Parity**: Arabic (`ar`, `dir="rtl"`) and English (`en`, `dir="ltr"`) share equal typographic hierarchy, logical CSS spacing, and zero machine-translated engineering terms.
-- **Brand Mark & Silo Geometry Usage**:
-  - The factory's **3-Cube Isometric Mark** anchors the header (`height: 36px` desktop / `32px` mobile), structural watermark stamps (`opacity: 0.06` only behind architectural dividers), and the opening geometry of the 3D Specimen Viewer. Never skew, drop-shadow, or recolor outside `#1C1E22`, `#F3F1EC`, and `#E0521E` / `#E85D24`.
+1. **Daylight Architectural Calm (`~82% Light Mineral / ~14% Basalt Ink & Cinema / ~4% Kiln Terracotta`)**:
+   - The flagship opens with **sunlit industrial truth** and reads across expansive architectural limestone (`#F3F1EC`), clean daylight gallery (`#FFFFFF`), and warm studio stone (`#EFECE6` / `#F6F4EF`).
+   - Deep basalt charcoal (`#1C1E22`) is reserved intentionally for primary typography ink, the **Official Factory Film cinema band**, the **Footer**, and a **soft localized text-legibility scrim** inside the sunlit hero—never as dark page-header slabs across inner pages.
+2. **Unboxed Editorial Structure (Anti-Box Mandate `CF-001`)**:
+   - Sections separate through **generous vertical rhythm** (`py-20`–`py-28`), **mineral ground shifts** (`#FFFFFF` <-> `#F3F1EC` <-> `#EFECE6`), and **restraint `1px` hairline dividers** (`#CFCAC0`)—not rectangular boxed cards around prose, values, or sectors.
+   - Structural borders are reserved strictly for interactive controls, form inputs, specification tables, quotation drawers, and active catalog items.
+3. **Disciplined Terracotta Accent (`#E0521E` / `#E85D24` / `#A8360E`)**:
+   - Derived strictly from the interlocking top faces of the 3-cube master logo (`DAHLAWI_LOGO_MASTER.png`) and factory silo stripes.
+   - Never used as full section backgrounds, heavy card outlines, or checkbox/bullet spam. Restricted to primary CTAs (`#E85D24` with `#1C1E22` ink), subtle editorial accent rules (`2px`), active navigation/tab states, and WCAG-AA inline links (`#A8360E`).
+4. **Master Logo Integrity**:
+   - Always render `/media/logos/dahlawi-logo.png` in natural aspect ratio (`height: 40px` desktop header, `34px` mobile). On dark footer surfaces (`#1C1E22`), pair cleanly with a subtle limestone badge or crisp high-contrast lockup without distorting proportions or clipping the Arabic wordmark.
 
 ---
 
-## 2. Color Tokens (Semantic + Palette + Contrast Proof)
+## 2. Semantic Color System & WCAG 2.2 AA Contrast Proof
 
-### 2.1 Raw Brand & Material Primitives
-| Token Name | Hex Value | Material Origin | Role |
+### 2.1 Raw Material Primitives
+
+| Token | Hex | Material Origin | Role |
 |---|---|---|---|
-| `--raw-charcoal-950` | `#1C1E22` | Wet volcanic basalt | Deepest foundry canvas & primary light-mode ink |
-| `--raw-charcoal-900` | `#2B2E33` | Master brand graphite | Dark surface & secondary light-mode ink |
-| `--raw-basalt-800` | `#383B40` | Kiln-cured aggregate slate | Dark elevated surface & dark grid hairlines |
-| `--raw-concrete-100` | `#F3F1EC` | Cast architectural limestone | Primary daylight canvas & dark-mode primary ink |
-| `--raw-concrete-200` | `#E5E1D8` | Raw formwork slab | Secondary daylight surface & spec drawer fill |
-| `--raw-concrete-300` | `#CFCAC0` | Mortar joint line | Daylight hairline grid dividers |
-| `--raw-concrete-400` | `#B8B3A8` | Dry curing dust | Strong light-mode borders & table headers |
-| `--raw-terracotta-500` | `#E0521E` | 3-cube emblem core | Brand mark, large display accents, UI borders/icons |
-| `--raw-terracotta-400` | `#E85D24` | Factory silo racing stripe | Primary CTA fill (with `#1C1E22` ink), hover highlight, 3D active axis |
-| `--raw-terracotta-700` | `#A8360E` | Kiln-fired oxide (AA light ink) | Small accent text & inline links on `#F3F1EC` / `#E5E1D8` |
-| `--raw-terracotta-300` | `#F27642` | Heated kiln glint (AA dark ink) | Small accent text & inline links on `#2B2E33` / `#1C1E22` |
+| `--ad-charcoal-950` | `#1C1E22` | Wet volcanic basalt | Primary daylight ink, Film cinema & Footer ground |
+| `--ad-charcoal-900` | `#2B2E33` | Master brand graphite | Cinema panels & secondary dark ink |
+| `--ad-charcoal-800` | `#383B40` | Kiln-cured aggregate slate | Dark cinema borders & strong light-mode strokes |
+| `--ad-charcoal-700` | `#52565E` | Basalt slate | Supporting prose & technical descriptions |
+| `--ad-charcoal-600` | `#5A5E66` | Aggregate ash | Captions, table headers & subtle metadata |
+| `--ad-charcoal-500` | `#63676F` | Milled stone | Strong dark-mode borders |
+| `--ad-concrete-50` | `#FFFFFF` | Daylight gallery surface | Clean editorial bands, form surfaces, product plates |
+| `--ad-studio-100` | `#F6F4EF` | IKEA neutral studio cyclorama | 3D Showroom center backdrop & product pedestals |
+| `--ad-studio-200` | `#EFECE6` | Warm studio quarry stone | 3D cyclorama edge vignette & showroom/capabilities band |
+| `--ad-concrete-100` | `#F3F1EC` | Cast architectural limestone | Default site reading canvas & dark-mode primary ink |
+| `--ad-concrete-200` | `#E6E2D9` | Raw formwork slab | Secondary stone alternating surface & quote closure |
+| `--ad-concrete-300` | `#CFCAC0` | Mortar joint line | Restraint `1px` editorial & table hairline dividers |
+| `--ad-concrete-400` | `#B8B3A8` | Dry curing dust | Input borders & strong light table boundaries |
+| `--ad-concrete-500` | `#C5C2BA` | Pozzolan mist | Secondary prose on Film cinema & Footer dark bands |
+| `--ad-concrete-600` | `#A8A59E` | Dry quarry ash | Subtle metadata on dark cinema/footer bands |
+| `--ad-terracotta-500` | `#E0521E` | Master 3-cube emblem | Brand icon facets, thin editorial accent rules (`2px`), UI strokes (`>= 3:1`) |
+| `--ad-terracotta-400` | `#E85D24` | Silo racing stripe | Primary CTA fill (with `#1C1E22` ink) & focus rings |
+| `--ad-terracotta-600` | `#D44E19` | Kiln hover oxide | Primary CTA hover fill (with `#1C1E22` ink) |
+| `--ad-terracotta-700` | `#A8360E` | Kiln-fired oxide (AA light ink) | Small inline links, active labels & white-text button variant |
+| `--ad-terracotta-300` | `#F27642` | Heated kiln glint (AA dark ink) | Small accent labels on `#1C1E22` / `#2B2E33` cinema/footer |
 
 ### 2.2 Semantic Theme Tokens
 
-#### Surface Polarity A: Light Architectural Concrete (Default Document, Catalog, Specs, RFQ)
+#### Surface Polarity A — Daylight Architectural System (Default Across 14/15 Homepage Sections & Inner Pages)
 | CSS Custom Property | Value | Usage |
 |---|---|---|
-| `--bg-canvas` | `#F3F1EC` | Main page reading canvas |
-| `--bg-surface` | `#FFFFFF` | Elevated spec cards, inputs, MTR modal sheets (sparingly against `#F3F1EC`) |
-| `--bg-sunken` | `#E5E1D8` | Filter bars, spec table alternating rows, secondary comparison slabs |
-| `--ink-primary` | `#1C1E22` | Headlines, primary copy, technical table values |
-| `--ink-secondary` | `#52565E` | Supporting prose, descriptions |
-| `--ink-muted` | `#5A5E66` | Captions, table column headers, units |
-| `--border-hairline` | `#CFCAC0` | `1px` exposed grid rules, cell separators |
-| `--border-strong` | `#383B40` | Active tabular frame borders, input focus/hover edges |
-| `--accent-primary` | `#E85D24` | Primary CTA fill (`color: #1C1E22` for `4.79:1` AA compliance) |
-| `--accent-brand-ui` | `#E0521E` | Large UI bars (`>= 3:1`), icons, 3-cube emblem stripe, border indicators |
-| `--accent-hover` | `#D44E19` | Primary CTA hover state (used with `#1C1E22` or dark border, or `#A8360E` with `#FFFFFF`) |
-| `--accent-ink` | `#A8360E` | Small body links, active tab labels, inline metric callouts |
-| `--accent-contrast-fg` | `#1C1E22` | Guaranteed AA foreground ink atop `--accent-primary` |
-| `--focus-ring` | `#E85D24` | `2px` solid outline with `2px` `#F3F1EC` inner offset |
+| `--ad-bg-canvas` | `#F3F1EC` | Primary document background & limestone editorial sections |
+| `--ad-bg-gallery` | `#FFFFFF` | Alternating clean gallery sections, inputs, ISO display, form ledger |
+| `--ad-bg-studio` | `#F6F4EF` | IKEA-style neutral product & 3D stage plates |
+| `--ad-bg-stone` | `#EFECE6` | Warm stone alternating sections & 3D Showroom surrounding canvas |
+| `--ad-bg-sunken` | `#E6E2D9` | Filter bar ground, table header rows, subtle contact callouts |
+| `--ad-ink-primary` | `#1C1E22` | Headlines, body leadership quotes, table figures |
+| `--ad-ink-secondary` | `#52565E` | Editorial paragraphs & descriptive copy |
+| `--ad-ink-muted` | `#5A5E66` | Captions, axis units, subtle stage labels |
+| `--ad-border-hairline` | `#CFCAC0` | Unobtrusive `1px` section dividers & table hairlines |
+| `--ad-border-input` | `#B8B3A8` | Form input borders & active control outlines |
+| `--ad-border-strong` | `#383B40` | Focus/hover control contrast edges |
+| `--ad-accent-primary` | `#E85D24` | Primary CTA background (`color: #1C1E22`) |
+| `--ad-accent-hover` | `#D44E19` | Primary CTA hover background (`color: #1C1E22`) |
+| `--ad-accent-rule` | `#E0521E` | `2px` editorial accent rules, brand strokes, active nav indicators |
+| `--ad-accent-ink` | `#A8360E` | Small links, active labels, category identifiers on light grounds |
+| `--ad-accent-contrast-fg` | `#1C1E22` | Guaranteed AA ink atop `--ad-accent-primary` |
+| `--ad-focus-ring` | `#E85D24` | `2px solid` outline with `2px` surface offset |
 
-#### Surface Polarity B: Dark Basalt Foundry (Hero Monolith, Automated Plant Strip, 3D Showroom Frame, Footer)
+#### Surface Polarity B — Cinema & Footer Anchor (Restricted Strictly to Hero Scrim, §12 Film, `/film`, §15 Footer)
 | CSS Custom Property | Value | Usage |
 |---|---|---|
-| `--bg-dark-canvas` | `#1C1E22` | Hero foundry backdrop, 3D WebGL stage, footer monolith |
-| `--bg-dark-surface` | `#2B2E33` | Plant telemetry panels, 3D HUD toolbar, spec readout bar |
-| `--bg-dark-elevated` | `#383B40` | Interactive HUD buttons, active block-size toggle pills |
-| `--ink-dark-primary` | `#F3F1EC` | Primary headings and values on dark surfaces |
-| `--ink-dark-secondary` | `#C5C2BA` | Supporting technical prose on dark surfaces |
-| `--ink-dark-muted` | `#A8A59E` | Telemetry labels, axis captions, subtle metadata |
-| `--border-dark-hairline` | `#383B40` | Exposed structural grid lines on `#1C1E22` / `#2B2E33` |
-| `--border-dark-strong` | `#63676F` | Elevated HUD framing & active hover edges |
-| `--accent-dark-ink` | `#F27642` | Small text links & active status readouts on dark surfaces |
-| `--accent-dark-ui` | `#E85D24` | Active silo telemetry bars, 3D cut planes, primary CTA fills (`#1C1E22` ink) |
+| `--ad-bg-cinema` | `#1C1E22` | Official Factory Film section, `/film` page, Footer |
+| `--ad-bg-cinema-surface` | `#2B2E33` | Transcript rail & secondary dark controls |
+| `--ad-ink-cinema-primary` | `#F3F1EC` | Headings & primary copy in dark bands |
+| `--ad-ink-cinema-secondary` | `#C5C2BA` | Supporting text & film transcript |
+| `--ad-ink-cinema-muted` | `#A8A59E` | Regulatory IDs & copyright notes |
+| `--ad-border-cinema` | `#383B40` | Hairline rules inside Film & Footer |
+| `--ad-accent-cinema-ink` | `#F27642` | Small accent highlights on dark grounds |
 
-#### Semantic Industrial Status Tokens (Mineral & Oxide Palette — Zero Neon/Purple)
-| Status | Light Mode (`ink` / `border` / `bg`) | Dark Mode (`ink` / `border` / `bg`) | Domain Meaning |
-|---|---|---|---|
-| **Success** (SASO / Passed) | `#1E6B43` / `#1E6B43` / `#E6F2EB` | `#4EBF7F` / `#3E9E67` / `#1D3026` | SASO `2875/2856` certified, RFQ sent, MTR verified |
-| **Warning** (Tolerance / Curing) | `#8A5000` / `#B56B00` / `#F7EFE0` | `#E5A93B` / `#C99028` / `#332B1D` | Lead-time advisory, batch minimum notice, WebGL fallback active |
-| **Error** (Fault / Validation) | `#B42318` / `#B42318` / `#FCECEB` | `#F27469` / `#D9594E` / `#362020` | Invalid dimensions/quantity, network failure, WebGL context lost |
-| **Info** (Blueprint / Standard) | `#2D5A7B` / `#2D5A7B` / `#E7F0F6` | `#73A8CC` / `#5589AD` / `#1E2B36` | ASTM reference notes, MODON delivery zone info |
+#### Mineral Status Palette (Zero Neon/Purple)
+| Status | Light Mode (`ink` / `border` / `bg`) | Dark Mode (`ink` / `border` / `bg`) |
+|---|---|---|
+| **Success** | `#1E6B43` / `#1E6B43` / `#E6F2EB` | `#4EBF7F` / `#3E9E67` / `#1D3026` |
+| **Warning** | `#8A5000` / `#B56B00` / `#F7EFE0` | `#E5A93B` / `#C99028` / `#332B1D` |
+| **Error** | `#B42318` / `#B42318` / `#FCECEB` | `#F27469` / `#D9594E` / `#362020` |
+| **Info** | `#2D5A7B` / `#2D5A7B` / `#E7F0F6` | `#73A8CC` / `#5589AD` / `#1E2B36` |
 
-### 2.3 WCAG 2.2 AA Verified Contrast Matrix
-All pairs mathematically verified via sRGB relative luminance (`>= 4.5:1` normal text, `>= 3.0:1` UI/large text):
+### 2.3 Mathematically Audited WCAG 2.2 AA Contrast Pairs
 
-| Foreground | Background | Ratio | Compliance Tier | Permitted Usage |
+| Foreground | Background | Ratio | Tier | Scope |
 |---|---|---|---|---|
-| `#1C1E22` | `#F3F1EC` | **14.79:1** | AAA | All text sizes, primary concrete reading |
-| `#2B2E33` | `#F3F1EC` | **12.07:1** | AAA | Subheadings, secondary structural text |
-| `#52565E` | `#F3F1EC` | **6.52:1** | AA+ | Body descriptions, prose paragraphs |
-| `#5A5E66` | `#E5E1D8` | **4.99:1** | AA | Captions & muted labels on secondary stone |
-| `#A8360E` | `#F3F1EC` | **5.82:1** | AA | Small terracotta links & active metric text on light |
-| `#A8360E` | `#E5E1D8` | **5.03:1** | AA | Small terracotta links on secondary concrete |
-| `#F3F1EC` | `#1C1E22` | **14.79:1** | AAA | Primary text on dark foundry canvas |
-| `#C5C2BA` | `#2B2E33` | **7.66:1** | AAA | Supporting prose on dark graphite surface |
-| `#A8A59E` | `#383B40` | **4.56:1** | AA | Muted labels on elevated basalt HUD |
-| `#F27642` | `#2B2E33` | **4.83:1** | AA | Small accent text & readouts on dark surface |
-| `#E85D24` | `#1C1E22` | **4.79:1** | AA | Accent telemetry text, large numbers & icons on `#1C1E22` |
-| `#1C1E22` | `#E85D24` | **4.79:1** | AA | **Primary CTA Button Label (`#1C1E22`) on Terracotta (`#E85D24`)** |
-| `#E0521E` | `#F3F1EC` | **3.45:1** | AA Large/UI | **Restricted**: Borders, icons, silo bars, `>= 24px` display only (NEVER `< 18px` body text) |
-
-> **Hard Rule**: Never place `#FFFFFF` small text (`< 18.66px bold`) onto `#E0521E` (`3.89:1`) or `#E85D24` (`3.43:1`). All `#E85D24` CTA buttons MUST render foreground text/icons in `#1C1E22` (`4.79:1`) — or if white button text is required in an editorial variant, darken button fill to `#A8360E` (`6.56:1`).
+| `#1C1E22` | `#FFFFFF` | **16.79:1** | AAA | All typography on gallery white |
+| `#1C1E22` | `#F6F4EF` | **15.19:1** | AAA | All typography inside IKEA studio showcase |
+| `#1C1E22` | `#F3F1EC` | **14.79:1** | AAA | All typography on limestone canvas |
+| `#1C1E22` | `#EFECE6` | **14.16:1** | AAA | All typography on studio stone |
+| `#52565E` | `#F3F1EC` | **6.52:1** | AA+ | Body paragraphs on limestone |
+| `#52565E` | `#EFECE6` | **6.24:1** | AA+ | Body paragraphs on studio stone |
+| `#5A5E66` | `#EFECE6` | **5.52:1** | AA | Captions & muted studio labels |
+| `#5A5E66` | `#E6E2D9` | **5.05:1** | AA | Table headers on stone |
+| `#A8360E` | `#FFFFFF` | **6.57:1** | AA | Links, inline accents & white-text dark-terracotta buttons |
+| `#A8360E` | `#F3F1EC` | **5.82:1** | AA | Inline terracotta text & active links on limestone |
+| `#A8360E` | `#EFECE6` | **5.57:1** | AA | Inline terracotta text on studio stone |
+| `#1C1E22` | `#E85D24` | **4.79:1** | AA | Primary CTA button text (`#1C1E22`) on terracotta (`#E85D24`) |
+| `#F3F1EC` | `#1C1E22` | **14.79:1** | AAA | Cinema/Footer primary text |
+| `#C5C2BA` | `#2B2E33` | **7.66:1** | AAA | Cinema secondary text |
+| `#F27642` | `#2B2E33` | **4.83:1** | AA | Small accent text in dark bands |
+| `#E0521E` | `#F3F1EC` | **3.45:1** | AA Large/UI | Strictly strokes, icons, `2px` accent rules & display `>= 24px` |
 
 ---
 
-## 3. Bilingual Typography Hierarchy (`ar` + `en`)
+## 3. Bilingual Typography Architecture (`ar` + `en`)
 
-### 3.1 Font Stack Architecture
-Zero mismatched system fallbacks. Loaded with `font-display: swap` and explicit preconnects:
-- **Arabic Primary (`[dir="rtl"]` Display, UI & Body)**: `'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, sans-serif` (Weights: `400`, `500`, `600`, `700`). Shares identical x-height and geometric stroke engineering with `IBM Plex Mono`, ensuring mixed Arabic-Latin engineering specs (`بلوك بركاني 20×20×40 سم — SASO 2875`) align seamlessly on the baseline. *(Note: `Tajawal` was evaluated in Concept B and excluded from the final stack to maintain strict single-family Arabic coherence.)*
-- **Latin Display (`[dir="ltr"]` H1–H3 & Monumental Numerals)**: `'Space Grotesk', 'IBM Plex Sans', sans-serif` (Weights: `500`, `600`, `700`). Reserved exclusively for English display headlines and monumental dimension numerals (`10 / 15 / 20 / 25 / 30 cm`).
-- **Latin Body & UI (`[dir="ltr"]`)**: `'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif` (Weights: `400`, `500`, `600`). High-legibility engineering prose.
-- **Technical Specs / Measurements / Standards (`both languages`)**: `'IBM Plex Mono', ui-monospace, monospace` (Weights: `400`, `500`) with `font-variant-numeric: tabular-nums` exclusively for compressive strength (`MPa`), thermal transmittance (`W/m²·K`), bulk density (`kg/m³`), dimensions, coordinates, and SKUs.
+### 3.1 Unified Industrial Font Stack
+- **Arabic (`[dir="rtl"]` Display, UI & Body)**: `'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, sans-serif` (`400`, `500`, `600`, `700`).
+- **English (`[dir="ltr"]` Display, UI & Body)**: Unified `'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif` (`400`, `500`, `600`, `700`). *(V2 intentionally retires `Space Grotesk` to eliminate sci-fi/HUD display clichés and achieve Swiss corporate calm.)*
+- **Technical Figures Only**: `'IBM Plex Mono', ui-monospace, monospace` (`400`, `500`, `tabular-nums`) **exclusively** for SKUs (`AD-B06-20`), dimensions (`400×200×200 mm`), compressive `MPa`, thermal `W/m·K` / `U-Value`, ISO certificate IDs, and phone/CR/VAT digits. **Banned on section eyebrows, navigation links, or prose tags.**
 
-### 3.2 Fluid Scale & Bilingual Tuning Rules
+### 3.2 Measured Fluid Type Scale (`CF-002` Restraint)
 
-| Role | Token | Size (`clamp()`) | Weight | Line Height (`LTR` / `RTL`) | Letter Spacing (`LTR` / `RTL`) | Max Measure |
+| Role | Token | Fluid Size | Weight | Line Height (`LTR`/`RTL`) | Letter Spacing (`LTR`/`RTL`) | Max Measure |
 |---|---|---|---|---|---|---|
-| **Hero Monolith** | `--type-hero` | `clamp(2.35rem, 1.4rem + 4.2vw, 4.75rem)` (`38px–76px`) | `700` | `1.04` / `1.20` | `-0.03em` / **`0em`** | `16ch–22ch` |
-| **Section H1/H2** | `--type-h2` | `clamp(1.75rem, 1.2rem + 2.2vw, 3.0rem)` (`28px–48px`) | `700` | `1.12` / `1.28` | `-0.02em` / **`0em`** | `28ch` |
-| **Sub-Section H3** | `--type-h3` | `clamp(1.35rem, 1.05rem + 1.1vw, 2.0rem)` (`22px–32px`) | `600` | `1.20` / `1.35` | `-0.015em` / **`0em`** | `36ch` |
-| **Card / Spec Title H4** | `--type-h4` | `clamp(1.125rem, 1.0rem + 0.4vw, 1.375rem)` (`18px–22px`) | `600` | `1.30` / `1.42` | `-0.01em` / **`0em`** | `42ch` |
-| **Lead Prose** | `--type-body-lg` | `clamp(1.0625rem, 1rem + 0.35vw, 1.25rem)` (`17px–20px`) | `400` | `1.55` / `1.68` | `0em` / **`0em`** | `64ch` |
-| **Body Default** | `--type-body` | `1rem` (`16px` hard minimum!) | `400` | `1.55` / `1.70` | `0em` / **`0em`** | **`68ch` (`< 72ch`)** |
-| **UI Label / Button** | `--type-ui` | `0.875rem`–`0.9375rem` (`14px–15px`) | `500`–`600` | `1.35` / `1.50` | `0.01em` / **`0em`** | — |
-| **Caption / Footnote** | `--type-caption` | `0.8125rem` (`13px`) | `400` | `1.45` / `1.60` | `0em` / **`0em`** | `60ch` |
-| **Engineering Spec** | `--type-mono` | `0.8125rem`–`0.875rem` (`13px–14px`) | `500` | `1.40` / `1.40` | `0.02em` (`LTR` units only) | — |
+| **Hero Title** | `--ad-type-hero` | `clamp(1.875rem, 1.3rem + 2.2vw, 3.125rem)` (`30px–50px`) | `700` | `1.12` / `1.26` | `-0.02em` / **`0em`** | `28ch` |
+| **Hero Slogan** | `--ad-type-slogan` | `clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem)` (`20px–28px`) | `500`–`600` | `1.25` / `1.38` | `-0.01em` / **`0em`** | `34ch` |
+| **Section H2** | `--ad-type-h2` | `clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem)` (`26px–40px`) | `700` | `1.16` / `1.30` | `-0.015em` / **`0em`** | `30ch` |
+| **Sub-Section H3** | `--ad-type-h3` | `clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem)` (`20px–26px`) | `600` | `1.25` / `1.38` | `-0.01em` / **`0em`** | `38ch` |
+| **Lead / Quote** | `--ad-type-lead` | `clamp(1.0625rem, 1rem + 0.35vw, 1.25rem)` (`17px–20px`) | `400`–`500` | `1.60` / `1.75` | `0em` / **`0em`** | `60ch` |
+| **Body Default** | `--ad-type-body` | `1rem` (`16px` minimum) | `400` | `1.60` / `1.74` | `0em` / **`0em`** | **`66ch`** |
+| **UI / Nav / CTA** | `--ad-type-ui` | `0.875rem`–`0.9375rem` (`14px–15px`) | `500`–`600` | `1.35` / `1.50` | `0em` / **`0em`** | — |
+| **Caption / Meta** | `--ad-type-caption` | `0.8125rem` (`13px`) | `400` | `1.45` / `1.62` | `0em` / **`0em`** | `60ch` |
+| **Spec Mono** | `--ad-type-mono` | `0.8125rem`–`0.875rem` (`13px–14px`) | `500` | `1.40` / `1.40` | `0.01em` (LTR digits only) | — |
 
-> **Critical Arabic Typography Guardrails**:
-> - **NEVER apply positive `letter-spacing` to Arabic text (`[dir="rtl"]`)** — joined cursive glyphs disconnect visibly if tracked out. Lock `letter-spacing: 0` globally for `ar`.
-> - **NEVER use `text-transform: uppercase` on shared components containing Arabic** without scoping `:lang(en)`.
-> - Increase vertical line-height by `~0.12–0.16` in Arabic (`1.70` body) to prevent stacked diacritics and deep descenders (`ي، ج، م`) from colliding with borders.
+> **Arabic Craft Rules**: `letter-spacing: 0em` strictly locked across all `[dir="rtl"]` elements; `text-transform: uppercase` strictly scoped `:lang(en)`; vertical line-height `+0.14` above Latin so Arabic descenders never clip against rules or input frames.
 
 ---
 
-## 4. Spacing, Grid, Breakpoints & Shape System
+## 4. Spacing, Layout Grid, Shape & Elevation
 
-### 4.1 Modular Industrial Spacing Scale (`4px` / `8px` Base)
-- `--space-1`: `4px` (`0.25rem`) — micro label/icon gap
-- `--space-2`: `8px` (`0.5rem`) — compact badge/cell inset
-- `--space-3`: `12px` (`0.75rem`) — tight button icon spacing
-- `--space-4`: `16px` (`1rem`) — mobile container inline padding (`padding-inline: 16px`) & baseline component padding
-- `--space-5`: `20px` (`1.25rem`)
-- `--space-6`: `24px` (`1.5rem`) — tablet container gutter / form row gap
-- `--space-8`: `32px` (`2rem`) — card internal padding / grid gutter desktop
-- `--space-12`: `48px` (`3rem`) — sub-section spacing
-- `--space-16`: `64px` (`4rem`) — mobile section vertical rhythm
-- `--space-24`: `96px` (`6rem`) — desktop section vertical rhythm (`padding-block`)
-- `--space-32`: `128px` (`8rem`) — monumental hero / chapter transitions
+### 4.1 Spacing Scale & Editorial Rhythm
+- `--ad-space-1`..`--ad-space-6`: `4px`, `8px`, `12px`, `16px`, `20px`, `24px`
+- `--ad-space-8`: `32px` (desktop column gutter)
+- `--ad-space-12`: `48px` (editorial block split gap)
+- `--ad-space-16`: `64px` (mobile section vertical rhythm)
+- `--ad-space-24`: `96px` (desktop standard section vertical rhythm)
+- `--ad-space-28`: `112px` (major editorial chapter spacing)
+- Container max width: `1360px` (`padding-inline: 16px` mobile, `32px` tablet, `48px` desktop).
 
-### 4.2 Responsive Grid & Breakpoint Verification Matrix
-Every layout MUST hold zero horizontal overflow (`scrollWidth <= innerWidth`) and clear hierarchy across all 10 required viewports:
+### 4.2 Responsive Breakpoints (`320px–1920px`)
+Zero horizontal overflow (`scrollWidth <= innerWidth`) verified across: `320`, `360`, `375`, `390`, `430`, `768`, `1024`, `1280`, `1440`, `1920`.
+- Mobile (`320px–430px`): `4 cols`, `16px` gutter, stacked single-column flow (`44×44px` min targets).
+- Tablet (`768px`): `8 cols`, `24px` gutter.
+- Desktop (`1024px–1920px`): `12 cols`, `32px` gutter.
 
-| Tier | Breakpoints | Columns | Gutter | Inline Margin | Container Max |
-|---|---|---|---|---|---|
-| **Mobile Compact** | `320px`, `360px` | `4 cols` | `12px` | `16px` | `100%` |
-| **Mobile Standard** | `375px`, `390px`, `430px` | `4 cols` | `16px` | `20px` | `100%` |
-| **Tablet** | `768px` | `8 cols` | `24px` | `32px` | `100%` |
-| **Desktop Small** | `1024px` | `12 cols` | `24px` | `40px` | `960px` |
-| **Desktop Standard** | `1280px`, `1440px` | `12 cols` | `32px` | `48px` | `1360px` |
-| **Desktop Ultrawide** | `1920px` | `12 cols` | `32px` | `auto` | `1360px` (full-bleed grid hairlines extend edge-to-edge) |
-
-### 4.3 Shape, Radius & Elevation System
-- **Anti-Generic Rectilinear Geometry**:
-  - `--radius-none`: `0px` — Exposed architectural grid sections, spec ledger tables, full-bleed bands, dividers
-  - `--radius-xs`: `2px` — Technical input fields, dimension selector cells (`10–30 cm`), standard badges (`SASO 2875`), table tags
-  - `--radius-sm`: `4px` — Primary/Secondary action buttons, floating 3D HUD control bar, modal sheets
-  - `--radius-full`: `9999px` — **Strictly limited** to live plant status dots (`8px`) and radio dots. **Banned** on cards, filter chips, or large buttons.
-- **Elevation via Hairlines & Surface Shift (No Blurry SaaS Drop Shadows)**:
-  - `--shadow-none`: `none` (default across 90% of UI — rely on `1px solid var(--border-hairline)` and `#F3F1EC` <-> `#E5E1D8` contrast).
-  - `--shadow-hud`: `0 8px 24px -8px rgba(15, 17, 20, 0.45)` — strictly for floating overlays inside the dark 3D showroom or sticky drawers.
+### 4.3 Shape, Borders & Elevation
+- `--ad-radius-none`: `0px` — Borderless photographs, section bands, hairline spec tables.
+- `--ad-radius-xs`: `2px` — Form inputs, size toggle segments (`10–30 cm`), discreet SKU codes.
+- `--ad-radius-sm`: `4px` — Primary/secondary CTA buttons, drawer sheets.
+- `--ad-radius-pill`: `9999px` — **Strictly reserved** for the circular `44×44px` Hero video pause button and IKEA-style floating 3D studio pill dock.
+- **Shadowless Mineral Elevation**: Default `box-shadow: none`. Only the floating 3D Showroom studio pill dock (`0 6px 20px -4px rgba(28, 30, 34, 0.10)`) and sticky slide-in drawers (`0 16px 40px -12px rgba(28, 30, 34, 0.22)`) carry soft diffuse shadows.
+- **Deleted Background Patterns**: `.architectural-grid-bg` and `.foundry-grid-bg` are **permanently deleted** from `globals.css`.
 
 ---
 
-## 5. 3D Specimen Viewer Frame & Virtual Plant Stage Spec
+## 5. 15-Section Homepage & Inner Route Architecture
 
-The bounded **Interactive 3D Block & Wall Specimen Viewer** brings Concept C's spatial mastery into Concept B's precision framework without sacrificing mobile performance.
+### 5.1 Homepage (`src/components/HomeClient.tsx`) — Strict 15-Section Order (`§08`)
+1. **§01 Cinematic Daylight Hero**:
+   - Full-bleed aerial video (`min-h-[540px] h-[76svh] max-h-[820px]`), `opacity-100` natural bright daylight (`motion-reduce` shows `/media/posters/hero-aerial.jpg`).
+   - **Localized Soft Scrim**: Directional gradient restricted strictly behind the lower-start typographic region (`linear-gradient` along `inline-start` / `bottom`, fading completely transparent before center-end so silos, trucks, and yard remain bright and clear).
+   - **Typography**: `H1` **مصنع أنس الدهلوي للمنتجات الأسمنتية والبركانية** (`30px–50px`) + Slogan **نصنع مستقبلاً أفضل** + single-line MODON context (`المدينة الصناعية الجديدة (مدن)، المدينة المنورة · طاقة إنتاجية 50,000 بلوك يومياً`).
+   - **Strictly 2 CTAs**: Primary **استكشف منتجاتنا** (`/products`, `#E85D24` fill / `#1C1E22` ink) + Secondary **اطلب عرض سعر** (`/quote`, subtle frosted border `border-white/60 bg-[#1C1E22]/35 backdrop-blur-xs text-white`).
+   - **Play/Pause Control (`CF-003`)**: `44×44px` circular icon button anchored at `bottom-5 end-5` (`bg-[#1C1E22]/55 border border-white/30 text-white rounded-full`). Hidden when `prefers-reduced-motion: reduce`.
+2. **§02 About the Factory** (`#F3F1EC`): `5/7` editorial split (PDF p.2 welcome text + `50,000` capacity typographic rule + unboxed aerial silo photograph).
+3. **§03 Chairman's Message** (`#FFFFFF`): `4/8` split with `/media/company/chairman-portrait.webp` (`aspect-[4/5]`, clean borderless frame) + verbatim Arabic/English message with `border-s-2 border-[#E0521E] ps-5` accent rule; signed `رئيس مجلس الإدارة` / `Chairman of the Board`.
+4. **§04 Vision, Mission & 6 Core Values** (`#F3F1EC`): Open unboxed columns (`Vision`, `Mission`, `Future Vision` from pp.4 & 8) separated by `1px #CFCAC0` hairline dividers, followed by the **6 Core Values** (`الجودة، الابتكار، النزاهة، الالتزام، الاستدامة، رضا العملاء`) as an unboxed 3×2 / 6-col typographic index with `01–06` prefixes and bottom hairline borders.
+5. **§05 Capabilities & Why Choose Us** (`#EFECE6`): `5/7` split uniting PDF p.3 (`Vision 2030`, automated lines, custom manufacturing, 6 product benefits, quote *"بكم نبني الثقة... وبكم نصنع مستقبلاً أكثر قوة"*) and PDF p.6 (`8` competitive advantages) cleanly without icon-per-bullet spam.
+6. **§06 Product Categories Overview** (`#FFFFFF`): **Zero embedded WebGL**. Dual editorial showcase of **Cement Blocks (`6` families · `15` sizes)** and **Volcanic Scoria Blocks (`9` families · `22` sizes)** + volcanic geology overview (p.7 + `/media/company/volcanic-scoria.webp`) + clean 4-SKU spotlight grid on soft `#F6F4EF` borderless studio plates.
+7. **§07 3D Showroom Editorial Invitation** (`#EFECE6`): IKEA-inspired neutral studio showcase plate + headline **"استكشف منتجاتنا من كل زاوية"** + single primary CTA to `/showroom`.
+8. **§08 All 6 Manufacturing Stages** (`#F3F1EC`): Complete **6 stages verbatim from PDF p.7** (`01 اختيار وفحص المواد الخام` -> `02 الخلط وفق نسب دقيقة` -> `03 الكبس والتشكيل الآلي` -> `04 المعالجة للوصول إلى أعلى درجات الصلابة` -> `05 الفحص والاختبارات النهائية` -> `06 التخزين والتجهيز للتوريد`) presented as an open editorial sequence with authentic plant photography.
+9. **§09 Quality Assurance & Redacted ISO Extracts** (`#FFFFFF`): Laboratory QC methodology (5 verified tests, unboxed list) + **3 public-safe redacted ISO certificates** (`iso-41001.webp`, `iso-14001.webp`, `iso-45001.webp`) with registration codes, issuer names, and annual surveillance disclosure.
+10. **§10 Target Sectors & Services** (`#F3F1EC`): Unboxed hairline rows listing all **7 Target Sectors** (PDF p.5) beside Factory Services & Crane-Truck Fleet overview (`/services`).
+11. **§11 Our Team** (`#FFFFFF`): `6/6` split displaying `/media/company/factory-team.webp` (PDF p.5) beside verbatim engineering & operations team narrative.
+12. **§12 Official Factory Film** (`#1C1E22`): Intentional cinema theater band pairing film context + `/film` link with `16:9` poster & accessible Play launch for `factory-film-720p.mp4`.
+13. **§13 Seamless 13-Partner Logo Marquee** (`#FFFFFF`): **100% Borderless** infinite marquee of all **13 authorized partner logos (`P01–P13`)**. Optical height balance (`h-10`–`h-14`, capped on low-res `Alghamdi`), smooth pause-on-hover/focus & mobile tap toggle preserving exact translation offset, `aria-hidden="true"` on cloned loop track, static wrapped layout under `prefers-reduced-motion`. Zero `referenceProjects` pill tags.
+14. **§14 Quotation & Direct Contact** (`#EFECE6`): Calm two-column closing band linking to `/quote` & `/compare` alongside verified MODON Street 87 address, phones (`0510515477`, `0548388688`), WhatsApp, and `Info@Dahlawi.sa`.
+15. **§15 Footer** (`#1C1E22`): 4-column architecture (`Brand + Legal IDs`, `Navigation`, `Direct Contact`, `Official Socials`).
 
-### 5.1 Frame Geometry & Viewport Rules
-- **Desktop (`>= 1024px`)**: Split showroom frame — `62%` interactive WebGL canvas (`min-block-size: 540px`, `max-block-size: 720px`, `aspect-ratio: 16 / 10`) paired with `38%` live tabular spec ledger & mode switches on `--bg-dark-surface` (`#2B2E33`).
-- **Tablet (`768px`)**: Stacked `16 / 11` canvas (`440px` height) above full-width control strip.
-- **Mobile (`320px–430px`)**: **Strict Scroll-Trap Prevention** — canvas capped at `block-size: clamp(300px, 50svh, 400px)` with minimum `24px` vertical page margin below and dedicated `[Unlock 3D Touch Orbit]` toggle or single-finger scroll pass-through (`touch-action: pan-y` until active interaction, or two-finger pan + subtle hint), ensuring users can always scroll past smoothly!
-
-### 5.2 Studio Stage, Lighting & Procedural/GLTF Material Calibration
-- **Backdrop**: `#1C1E22` radial gradient to `#2B2E33` center vignette (clean museum pedestal lighting — **NO starry space, NO neon cyan/purple fog**).
-- **Modular Reference Floor Grid**: Subtle `1px` `#383B40` orthographic grid etched at `20 cm` masonry increments with subtle terracotta origin crosshair (`#E0521E` at `35%` opacity).
-- **Lighting**: Warm 5200K directional key light (`#FFF9F2`, intensity `2.1`, casting crisp soft contact shadows) + cool quarry fill (`#C9D4DE`, intensity `0.65`) + grazing rim light (`#E85D24`, intensity `0.35`) to reveal rough vesicular volcanic scoria pores.
-- **Materials**: Matte calibrated PBR concrete/scoria (`roughness: 0.88–0.94`, procedural cellular noise normal map, `metalness: 0.02`) contrasted with closed-cell white/terracotta EPS insulation insert (`roughness: 0.55`).
-
-### 5.3 Interactive Controls & HUD Anatomy
-1. **Top-Start Stamp**: Active Specimen SKU & Standard (`AD-V20-EPS // SASO 2875` in `IBM Plex Mono`).
-2. **Dimension Switcher**: Segmented `2px` rectilinear bar: `10 cm` | `15 cm` | `20 cm` | `25 cm` | `30 cm` (`min-block-size: 44px`).
-3. **Inspection Modes**:
-   - `Assembled` (*التركيب الكامل*)
-   - `Exploded Core` (*تفكيك العازل الحراري*) — smoothly translates the internal EPS white/terracotta thermal sleeve out along the Z/Y axis (`450ms` cubic-bezier) to reveal cavity geometry!
-   - `Thermal Gradient` (*المحاكاة الحرارية*) — subtle surface heatmap shader (`#1C1E22` cool interior -> `#E85D24` exterior solar load) showing heat-flux attenuation across the scoria-EPS-scoria layers.
-4. **Camera Presets & Accessibility Controls**: `Isometric`, `Front`, `Top Voids`, `Reset View`, plus keyboard-accessible `+/-` Zoom & `90°` Rotate buttons (`aria-label` in active locale).
-
-### 5.4 Performance, GPU Lifecycle & Fallback Matrix
-- **Lazy Hydration**: WebGL chunk dynamically imported via `IntersectionObserver` (`rootMargin: 250px`), keeping initial hero JS lightweight.
-- **GPU Cap**: `dpr={[1, 1.75]}`, textures `<= 1024px`, draw calls `<= 35`, explicit `.dispose()` on geometries, materials, textures, and `WebGLRenderer` on React unmount.
-- **Required 3D Viewer States**:
-  - **Loading**: Dark `#1C1E22` skeleton frame displaying orthographic wireframe blueprint of the selected block + `%` asset progress bar (`#E85D24`).
-  - **Active Ready**: Interactive canvas + unobtrusive `Drag to orbit · Scroll disabled until focused` hint.
-  - **WebGL Unavailable / `webglcontextlost` / Low-Power Device**: Graceful seamless fallback to **Multi-Angle High-Resolution Architectural Orthographic Plate Viewer** (Front / Isometric / Exploded EPS vector/WebP switchers) with subtle amber warning chip (`3D interactive view paused — showing CAD plates`).
-  - **`prefers-reduced-motion: reduce`**: Disables idle rotation and springs; camera presets and Exploded Core snap cleanly (`0ms`).
-
-### 5.5 4-Stage Virtual Plant Tour Strip (Al-Madinah MODON)
-Embedded below the product catalog on `#1C1E22` / `#2B2E33`:
-1. `01` **Harrat Rahat Volcanic Extraction** — Crushing & grading natural pozzolanic scoria.
-2. `02` **Automated MODON Silo Batching** — Computer-controlled cement-to-scoria weighing (`±0.5%` tolerance).
-3. `03` **High-Frequency Vibro-Compaction & Steam Curing** — Precision hydraulic molds & controlled hydration chambers.
-4. `04` **SASO Laboratory Quality Verification** — Compression press (`MPa`), moisture & dimensional tolerance inspection before pallet dispatch.
-
-*(Scroll motion uses GPU-only `transform` / `opacity` stage progress markers; static stacked card strip under `prefers-reduced-motion`.)*
+### 5.2 Inner Routes — Daylight Architectural Consistency (`CF-011`)
+All inner routes retire V1's cloned dark `#1C1E22` header banners:
+- **Daylight Masthead Pattern**: Every content route (`/products`, `/about`, `/manufacturing`, `/services`, `/compare`, `/quote`, `/contact`, `/showroom`, `/admin/quotes`) opens directly on `#F3F1EC` or `#FFFFFF` with a clean hairline-anchored page header (`H1` + 1 concise sentence, zero dark slab, zero English ALL-CAPS eyebrow).
+- **Only `/film` uses `#1C1E22`** purposefully as a dedicated video screening room.
+- **`/about`, `/manufacturing`, `/services`**: Use the exact same unboxed editorial typography, clean hairline tables/rows, and borderless photography established on the homepage.
+- **`/products` & `/products/[slug]`**: Display product imagery on soft `#F6F4EF` daylight studio plates without heavy inner cards, leading cleanly to specification matrices and inline quote additions.
 
 ---
 
-## 6. Component Anatomy & Complete 9-State UI Matrix
+## 6. IKEA-Inspired Light Neutral 3D Showroom Specification (`CF-005` & `CF-012`)
 
-### 6.1 Core Component Anatomy
+### 6.1 Stage, Lighting & Visual Hygiene
+- **Cyclorama Backdrop**: `radial-gradient(circle at 50% 45%, #F6F4EF 0%, #EAE6DD 82%)`.
+- **Ground Plane**: Invisible `ShadowMaterial` plane (`opacity: 0.20`, crisp soft blur) receiving natural block contact shadow. **NO `GridHelper`, NO floor lines, NO `#E0521E` origin crosshair.**
+- **Studio Lighting**: Neutral daylight key (`#FFFDF9`, intensity `2.1`), warm quarry bounce fill (`#EFECE6`, intensity `0.95`), subtle overhead fill/rim (`#FFFFFF`, intensity `0.35`) paired with calibrated RoomEnvironment PMREM (`environmentIntensity: 0.48`) to reveal `1–2 mm` Blender photo-derived surface grain cleanly.
+- **No Thermal Shader**: `createThermalOverlayMaterial` and `Thermal Gradient` button are completely removed (`CF-012`).
 
-1. **Global Header & Language Switcher (`72px` desktop / `64px` mobile)**:
-   - `Start`: 3-Cube Isometric Brand Mark + Bilingual Wordmark (`مصنع أنس الدهلوي` / `ANAS AL-DAHLAWI`).
-   - `Center`: 4 clear navigation links (`Products`, `Thermal Lab`, `MODON Plant`, `3D Showroom`) — zero dropdown overload.
-   - `End`: Language Toggle (`AR | EN` crisp switch with `44x44px` hit box) + Primary CTA (`Request Quote` / `اطلب عرض سعر` in `#E85D24` with `#1C1E22` text).
-   - Mobile `< 1024px`: Collapses cleanly to `[Mark] ... [AR/EN] [Menu Trigger 44x44px]` opening a full-height logical slide-in drawer (`inset-inline-end: 0`).
-2. **Modular Product Specimen Row / Card (NOT Generic Rounded Cards)**:
-   - Built on `1px solid var(--border-hairline)` exposed grid compartments (`2px` radius).
-   - Contains strictly 4 functional zones: (a) Isometric/orthographic block plate with scale tick, (b) Arabic/English Name & SKU, (c) 3-column `IBM Plex Mono` spec bar (`Dimensions`, `Compressive MPa`, `Thermal U-Value`), (d) Direct `[Inspect 3D]` + `[Add to Quote]` actions (`min-block-size: 44px`).
-3. **Engineering Comparison Matrix & MTR Dossier Drawer**:
-   - Desktop: Crisp bordered table with sticky column headers (`#E5E1D8`), `tabular-nums`, filterable by `Size (10–30 cm)` and `Grade (Load-bearing / Partition / Thermal Insulated)`, and inline `MTR PDF` download trigger.
-   - Mobile (`< 768px`): Transforms cleanly into stacked architectural spec sheets (`key : value` horizontal rows) to eliminate awkward horizontal table scrolling.
-4. **B2B RFQ & Masonry Quantity Estimator**:
-   - Integrated Wall Area Calculator (`Length m × Height m` -> auto-computes `12.5 blocks/m²` standard Saudi modular masonry + 5% site waste allowance) wired directly into the Request for Quotation drawer/form (`Company/Project Name`, `MODON/City Location`, `Block Type & Qty`, `Delivery Schedule`).
+### 6.2 Default Studio HUD vs Collapsible Engineering Drawer
+- **Default Visible Canvas Controls (Maximum 6 quiet elements)**:
+  1. Subtle top-start specimen stamp (`AD-B06-20 · 20×20×40 cm`, plain clean typography on translucent `#FFFFFF/80` pill, zero thick border).
+  2. Inline Variant / Size selector pills (`10 | 15 | 20 | 25 | 30 cm`) integrated in the top/side rail.
+  3. Bottom frosted light studio dock (`bg-white/90 backdrop-blur-md border border-[#1C1E22]/10 rounded-full shadow-[0_6px_20px_-4px_rgba(28,30,34,0.10)]`):
+     - **Explode Core** (`تفكيك العازل` — rendered strictly when `hasExplodedCore === true`)
+     - **Auto-Rotate** (`Play`/`Pause`)
+     - **Zoom In / Out** (`+` / `-`, `44×44px`)
+     - **Reset View** (`RotateCcw`)
+     - **Fullscreen** (`Maximize2`)
+  - **Dimension overlay badges are OFF by default** (`showDimensions = false` initially) so zero orange callout rectangles cover the block silhouette.
+- **Collapsible "Engineering Inspection" Accordion (Closed by Default)**:
+  - Located cleanly inside the product detail rail below the primary specs & `"طلب تسعير لهذا المقاس"` CTA:
+    - Camera Presets (`Isometric`, `Front`, `Top Voids`, `Macro Pore`)
+    - Lighting Presets (`Daylight Studio`, `Plant Yard`, `Architectural Neutral`)
+    - Toggle CAD Dimensions (`عرض الأبعاد الهندسية`)
+    - Studio Photo Reference Overlay (`مقارنة بالصورة الحقيقية`)
+- **Mobile Touch Ergonomics (`320px–430px`)**:
+  - Canvas height capped `clamp(320px, 50svh, 420px)` with `touch-action: pan-y` by default and an accessible `"تفعيل تدوير 3D"` / `"Enable 3D Orbit"` corner toggle (`44×44px`) so scrolling past the viewer is never trapped.
 
-### 6.2 Mandatory 9-State Matrix (Every Interactive Component)
+---
 
+## 7. Mandatory 9-State Component Matrix & Unified 3-Step RFQ
+
+### 7.1 9-State UI Matrix
 | State | Visual & Behavioral Specification | Token Mapping |
 |---|---|---|
-| **1. Default** | Resting rectilinear frame; crisp `1px` hairline border; high-contrast ink | `--bg-surface` / `--border-hairline` / `--ink-primary` |
-| **2. Hover** | Pointer devices only (`@media (hover: hover)`): subtle `border-color` shift to `#383B40` (light) or `#63676F` (dark); primary CTA darkens to `#D44E19` with crisp `1px` `#1C1E22` border | `--border-strong` / `--accent-hover` |
-| **3. Focus-Visible** | Mandatory keyboard navigation indicator (`:focus-visible`): `2px solid #E85D24` outline with `2px` `#F3F1EC` (or `#1C1E22`) offset (`>= 3:1` against both light & dark!) | `--focus-ring` |
-| **4. Active / Pressed** | Tactile hydraulic compression: `transform: scale(0.985)` (`80ms`), border deepens, active filter tabs lock `#1C1E22` fill with `#F3F1EC` ink + `3px` bottom terracotta indicator | `--raw-charcoal-950` + `--raw-terracotta-400` |
-| **5. Disabled** | Opacity reduced ONLY on outer container (`opacity: 0.45`), `cursor: not-allowed`, `aria-disabled="true"`, zero hover shift, pointer events muted cleanly | `--ink-muted` / `--bg-sunken` |
-| **6. Loading (Skeleton)** | Architectural concrete shimmer (`#E5E1D8` -> `#EBE8E1` subtle linear sweep, `prefers-reduced-motion` static `#E5E1D8`) matching exact component dimensions (`CLS = 0`) + inline spinner inside submitted buttons (`Sending quote...`) | `--bg-sunken` |
-| **7. Empty** | Actionable direction, never vague (`"No blocks match 30cm + Rockwool in current stock filter."` + `[Reset All Filters]` button and direct phone/email fallback `Info@Dahlawi.sa`) | `--bg-sunken` / `--border-hairline` |
-| **8. Error** | Explicit oxide-crimson border (`#B42318` light / `#F27469` dark), warning icon + specific remediation (`"Enter a valid Saudi mobile (+966 5X) or project quantity >= 500 blocks."`), preserves all entered form data | Semantic Error triple |
-| **9. Success** | Quarry-pine border (`#1E6B43` light / `#4EBF7F` dark), verified confirmation reference code (`RFQ-MDN-2026-XXXX` in `IBM Plex Mono`), expected Al-Madinah sales team SLA, and `[Download Quote Summary]` | Semantic Success triple |
+| **1. Default** | Clean daylight surface, `1px` `#CFCAC0` / `#B8B3A8` border on interactive controls only | `--ad-bg-gallery` / `--ad-border-input` / `--ad-ink-primary` |
+| **2. Hover** | `@media (hover: hover)`: inputs deepen border to `--ad-border-strong`; primary CTA shifts `#E85D24` -> `#D44E19` | `--ad-border-strong` / `--ad-accent-hover` |
+| **3. Focus-Visible** | Mandatory `:focus-visible`: `2px solid #E85D24` outline with `2px` background-matched offset | `--ad-focus-ring` |
+| **4. Active / Pressed** | `transform: scale(0.985)` (`80ms`); active dimension/filter pills lock `#1C1E22` fill with `#FFFFFF` ink | `--ad-charcoal-950` |
+| **5. Disabled** | Container `opacity: 0.45`, `cursor: not-allowed`, `aria-disabled="true"` | `--ad-ink-muted` |
+| **6. Loading** | Quiet mineral shimmer `#EFECE6` <-> `#F6F4EF` matching exact element bounds (`CLS = 0`); 3D stage shows crisp studio placeholder + `%` bar | `--ad-bg-stone` |
+| **7. Empty** | Actionable guidance + reset action (`"لا توجد منتجات مطابقة لهذه التصفية."` + `[إعادة ضبط الفلاتر]`) | `--ad-bg-studio` / `--ad-accent-ink` |
+| **8. Error** | `#B42318` border + icon + localized bilingual fix instructions preserving all user form input | Mineral Error triple |
+| **9. Success** | `#1E6B43` confirmation strip displaying tracking ID (`ADQ-2026-XXXX` in `IBM Plex Mono`), direct WhatsApp handoff, and summary reset | Mineral Success triple |
+
+### 7.2 Unified 3-Step `/quote` Visual Spec (`CF-010`)
+- Opens cleanly on `#F3F1EC` daylight canvas (no dark banner) with a clean single-column/8+4-column structured `#FFFFFF` ledger:
+  - **Step 1 — Select Products & Sizes (Inline even when basket is empty!)**: Allows direct family, size (`10–30 cm`), and quantity row selection & editing without forcing a separate sidebar round-trip.
+  - **Step 2 — Project & Contact Details**: Accepts Arabic-Indic (`٠-٩`) and Latin (`0-9`) digits seamlessly, Saudi mobile (`05X`, `+9665X`, `+96605X`) and landline (`014...`) formats, and cleanly structured accessible date selection (custom localized selects or crisp LTR numeric date input that never reverses Arabic placeholder letters).
+  - **Step 3 — Review & Submit**: Duplicate-submit lock during submission, bilingual AR/EN server error localization, instant tracking reference ID + WhatsApp pre-filled reference handoff, plus compact Order Status Lookup panel.
 
 ---
 
-## 7. Motion & Interaction System ("Hydraulic Press & Masonry Seating")
+## 8. Motion, GPU Performance & Partner Marquee Rules
 
-- **Physical Metaphor**: Heavy precision compaction machinery—fast, decisive initiation with damped, zero-overshoot hydraulic settling. **No elastic/bouncy springs.**
-- **Motion Tokens**:
-  - `--duration-instant`: `80ms` (button press compression, toggle ticks)
-  - `--duration-fast`: `160ms` (hover border highlight, tooltip reveal, input focus ring)
-  - `--duration-base`: `280ms` (drawer slide, accordion expand, filter re-layout)
-  - `--duration-slow`: `480ms` (3D exploded core separation, hero plate initial entrance)
-  - `--ease-hydraulic`: `cubic-bezier(0.22, 1, 0.36, 1)` (primary entrance & settle)
-  - `--ease-mechanical`: `cubic-bezier(0.4, 0, 0.2, 1)` (symmetric transitions & drawers)
-- **Performance Rules**:
-  - Animate **strictly** GPU-composited properties (`transform`, `opacity`, `clip-path`). **Banned**: animating `width`, `height`, `top`, `left`, `margin`, or `padding`.
-  - Clean up every GSAP / ScrollTrigger / IntersectionObserver via `gsap.context()` / `useEffect` cleanup.
-- **Reduced Motion Fallback (`@media (prefers-reduced-motion: reduce)`)**:
-  - Collapse all durations to `0.01ms`, disable scroll-linked parallax/pinning, stop 3D idle rotation, and render clean static visibility immediately.
+- **Motion Tokens**: `--ad-duration-instant: 80ms`, `--ad-duration-fast: 160ms`, `--ad-duration-base: 280ms`, `--ad-duration-slow: 480ms`, `--ad-ease-hydraulic: cubic-bezier(0.22, 1, 0.36, 1)`.
+- **GPU Compositing Only**: Animate **strictly** `transform` and `opacity`. Clean up every GSAP / ScrollTrigger / WebGL renderer via context/effect teardown.
+- **Borderless Marquee Physics (`CF-009`)**:
+  - Use CSS `@keyframes` `translateX` (`animation-play-state: paused` on hover/focus-within/user pause toggle) OR stateful `requestAnimationFrame` accumulator so pausing and resuming **never snaps back to offset `0`**.
+  - Support bidirectional RTL/LTR flow gracefully without clipping logos.
+  - Under `@media (prefers-reduced-motion: reduce)`: disable horizontal scroll loop and render all 13 borderless partner logos in a calm, centered wrap flex grid (`gap-8`).
 
 ---
 
-## 8. Accessibility & Bilingual RTL/LTR Engineering Rules
+## 9. Accessibility & Bilingual RTL/LTR Policy
 
-1. **Document Direction Root**: Toggle `<html lang="ar" dir="rtl">` and `<html lang="en" dir="ltr">` dynamically at root; never rely on CSS `direction` hacks alone.
-2. **100% CSS Logical Properties**:
-   - Use `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `border-inline-start`, `text-align: start`.
-   - **Banned**: `ml-*`, `mr-*`, `pl-*`, `pr-*`, `left-*`, `right-*`, `text-left`, `text-right` in Tailwind/CSS (always use Tailwind logical utilities: `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`).
-3. **Directional Icon Mirroring Policy**:
-   - **MUST Mirror in RTL (`rtl:rotate-180` / `rtl:-scale-x-100`)**: Back/forward arrows, chevrons (`>`), breadcrumb separators, horizontal plant timeline progression arrows, pagination next/prev, drawer close-direction slides.
-   - **MUST NEVER Mirror in RTL**: 3-Cube Isometric Brand Mark, Silo Illustrations, Checkmarks, Phone/WhatsApp icons, Download tray icons, Clock/SLA icons, 3D Axis gizmos (`X/Y/Z`), Search magnifying glass, Saudi Quality Mark / SASO badges.
-4. **Mixed Bidirectional Text (`BiDi`) Isolation**:
-   - Wrap mixed Latin/numeric codes inside Arabic sentences with `<bdi dir="ltr">` or `dir="auto"` (`unicode-bidi: isolate`): e.g., SKU `AD-V20-EPS`, dimensions `40×20×20 cm`, email `Info@Dahlawi.sa`, phone `+966 ...`, SASO `2875`.
-5. **Locale Formatting (`Intl`)**:
-   - Numbers/Specs: Standardize Saudi engineering metrics via `Intl.NumberFormat('en-US')` or `Intl.NumberFormat('ar-SA-u-nu-latn')` so engineering tables (`4.8 MPa`, `1,220 kg/m³`, `0.38 W/m²·K`, `SAR`) stay crisp and unambiguous across Arabic/English toggles.
-   - Dates: `Intl.DateTimeFormat(locale, { dateStyle: 'medium' })`.
-6. **Touch Targets & Ergonomics**: Every clickable button, filter pill, nav link, 3D HUD trigger, and accordion header enforces `min-block-size: 44px; min-inline-size: 44px`.
+1. **Root Document Sync**: `<html lang="ar" dir="rtl">` and `<html lang="en" dir="ltr">`.
+2. **100% Logical CSS**: Strictly use `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `border-s`, `border-e`. Ban physical `ml-*`, `mr-*`, `left-*`, `right-*`, `text-left`, `text-right`.
+3. **Icon Mirroring**:
+   - **Mirror (`rtl:rotate-180`)**: Arrows (`ArrowRight`/`ArrowLeft`), chevrons, stage progression cues.
+   - **Never Mirror**: 3-Cube Brand Logo, Checkmarks, Phone/WhatsApp icons, ISO badges, 3D axes, Play triangle icon.
+4. **BiDi Isolation**: Wrap inline SKUs (`AD-B06-20`), dimensions (`40×20×20 cm`), emails (`Info@Dahlawi.sa`), and phone numbers (`0510515477`) in `<bdi dir="ltr">` or `dir="ltr"` spans inside Arabic prose.
+5. **Intl Formatting**: Use `Intl.NumberFormat('en-US')` / `Intl.DateTimeFormat(locale)` for predictable technical specs while accepting Arabic-Indic digits transparently on input.
+6. **Minimum Hit Targets**: Every clickable control enforces `min-h-[44px] min-w-[44px]` across desktop and mobile.
 
 ---
 
-## 9. Explicit Visual Anti-Patterns (Banned)
+## 10. Explicit Visual Anti-Patterns (Banned)
 
-To guarantee studio-grade originality and prevent AI/template regression, all implementation PRs fail review if they introduce:
-- **Generic AI Gradients**: Zero purple, violet, indigo, or glowing cyan mesh/radial gradients anywhere.
-- **Cloned Rounded Bento Card Grids**: Zero identical `rounded-2xl` / `rounded-3xl` floating white cards with blurry grey `box-shadow` washes.
-- **Eyebrow & Meta-Dot Spam**: Zero gratuitous tracked-out ALL-CAPS eyebrow labels above every heading (`• QUALITY · SPEED · TRUST •`), and zero `→` ASCII arrows hardcoded inside button copy.
-- **Arabic Typography Sabotage**: Zero positive `letter-spacing` on Arabic text, zero broken English-only fonts falling back to Arial/Tahoma in Arabic mode, zero mirrored logos.
-- **Fake Previews & Placeholder Copy**: Zero Lorem Ipsum, zero fake `<div>` mockups pretending to be software dashboards, zero generic Western smiling-stock-contractor photos.
-- **Scroll Hijacking & Unbounded WebGL**: Zero locked wheel hijacking (`overflow: hidden` scroll traps), zero mobile WebGL stages taller than `55svh` that block vertical page scrolling.
-- **Incomplete States**: Zero static forms or filter bars lacking Loading, Empty, Error, or Success state styling.
+Implementation fails review immediately if ANY of these appear:
+- `.architectural-grid-bg` or `.foundry-grid-bg` background gridlines.
+- Dark `#1C1E22` header slabs across inner pages.
+- Boxed content grids, card-inside-card containers (`Values`, `Target Sectors`, `Quality Checks`), or rectangular borders around partner logos.
+- Unmotivated tracked-out English/Arabic eyebrow tags above every heading (`• QUALITY · SPEED · TRUST •`), or `IBM Plex Mono` applied to non-technical labels.
+- Hero dark overlay washing out factory footage, boxed location pills, 4-stat telemetry rows, `> 2` hero CTAs, or inline video-pause text pills.
+- Dark `#1C1E22` 3D Showroom stage, Three.js `GridHelper`, floating orange dimension tags enabled by default, or the fake `Thermal Gradient` button/shader. (`/compare` exclusively permits minimal subtle `20 cm` warm-stone `LineSegments` floor scale reference lines aligned with its `1:1` comparison spec.)
+- Positive `letter-spacing` on Arabic text or physical `left`/`right` CSS offsets.

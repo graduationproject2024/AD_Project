@@ -18,12 +18,15 @@ import {
   Play,
   Hand,
   Camera,
-  Flame,
+  SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import {
   createPhotoDerivedMaterial,
-  createThermalOverlayMaterial,
   createThreeStage,
+  getSharedDracoLoader,
+  type ConcreteMaterialKey,
+  type InsulationCoreKey,
 } from '@/lib/pbr-materials';
 
 export type LightingPreset = 'studio' | 'warehouse' | 'daylight';
@@ -36,30 +39,33 @@ function applyLightingPreset(
   preset: LightingPreset
 ) {
   if (preset === 'studio') {
-    keyLight.color.set('#FFF9F2');
-    keyLight.intensity = 2.15;
-    fillLight.color.set('#C9D4DE');
-    fillLight.intensity = 0.72;
-    rimLight.intensity = 0.42;
-  } else if (preset === 'warehouse') {
-    keyLight.color.set('#EBF2FF');
-    keyLight.intensity = 1.85;
-    fillLight.color.set('#B5BEC9');
-    fillLight.intensity = 0.95;
-    rimLight.intensity = 0.3;
-  } else {
-    keyLight.color.set('#FFF4DF');
-    keyLight.intensity = 2.45;
-    fillLight.color.set('#B7D4F0');
+    keyLight.color.set('#FFFDF8');
+    keyLight.intensity = 2.05;
+    fillLight.color.set('#DCE6F0');
     fillLight.intensity = 0.85;
-    rimLight.intensity = 0.25;
+    rimLight.color.set('#FFFFFF');
+    rimLight.intensity = 0.32;
+  } else if (preset === 'warehouse') {
+    keyLight.color.set('#EEF4FF');
+    keyLight.intensity = 1.85;
+    fillLight.color.set('#CBD5E1');
+    fillLight.intensity = 0.95;
+    rimLight.color.set('#F3F4F6');
+    rimLight.intensity = 0.28;
+  } else {
+    keyLight.color.set('#FFF9EE');
+    keyLight.intensity = 2.28;
+    fillLight.color.set('#CFE2F4');
+    fillLight.intensity = 0.92;
+    rimLight.color.set('#FFFFFF');
+    rimLight.intensity = 0.24;
   }
 }
 
 interface Product3DViewerProps {
   glbUrl: string;
-  concreteMaterial: 'cement' | 'volcanic';
-  insulationCore: 'none' | 'eps-white' | 'xps-blue';
+  concreteMaterial: ConcreteMaterialKey;
+  insulationCore: InsulationCoreKey;
   hasExplodedCore: boolean;
   isSandwich?: boolean;
   dimensionsCm: { length: number; height: number; width: number };
@@ -97,8 +103,8 @@ export function Product3DViewer({
 
   const [autoRotate, setAutoRotate] = useState(true);
   const [exploded, setExploded] = useState(false);
-  const [thermalMode, setThermalMode] = useState(false);
-  const [showDimensions, setShowDimensions] = useState(true);
+  const [inspectionOpen, setInspectionOpen] = useState(false);
+  const [showDimensions, setShowDimensions] = useState(false); // Off by default per IKEA studio spec
   const [showPhotoCompare, setShowPhotoCompare] = useState(false);
   const [lighting, setLighting] = useState<LightingPreset>('studio');
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('iso');
@@ -116,8 +122,6 @@ export function Product3DViewer({
     concreteNodes: THREE.Mesh[];
     concretePbr?: THREE.MeshStandardMaterial;
     foamPbr?: THREE.MeshStandardMaterial | null;
-    thermalConcreteMat?: THREE.MeshStandardMaterial;
-    thermalCoreMat?: THREE.MeshStandardMaterial;
     targetCamPos?: THREE.Vector3 | null;
     targetLookAt?: THREE.Vector3 | null;
     explodeProgress: number;
@@ -133,8 +137,8 @@ export function Product3DViewer({
     explodeTarget: 0,
     autoRotate: true,
     aspectScale: 1,
-    showDims: true,
-    dimsDirty: true,
+    showDims: false,
+    dimsDirty: false,
   });
 
   const lightingRef = useRef<LightingPreset>('studio');
@@ -156,27 +160,10 @@ export function Product3DViewer({
 
   useEffect(() => {
     sceneRefs.current.showDims = showDimensions;
-    sceneRefs.current.dimsDirty = true;
+    sceneRefs.current.dimsDirty = showDimensions;
   }, [showDimensions, showPhotoCompare, loading]);
 
-  // Thermal gradient overlay mode
-  useEffect(() => {
-    const r = sceneRefs.current;
-    if (!r.concretePbr) return;
-    if (thermalMode) {
-      if (!r.thermalConcreteMat) r.thermalConcreteMat = createThermalOverlayMaterial('concrete');
-      if (!r.thermalCoreMat) r.thermalCoreMat = createThermalOverlayMaterial('core');
-      for (const m of r.concreteNodes) m.material = r.thermalConcreteMat;
-      for (const m of r.coreNodes) m.material = r.thermalCoreMat;
-    } else {
-      for (const m of r.concreteNodes) m.material = r.concretePbr;
-      if (r.foamPbr) {
-        for (const m of r.coreNodes) m.material = r.foamPbr;
-      }
-    }
-  }, [thermalMode]);
-
-  // Escape exits fullscreen cleanly
+  // Escape closes fullscreen cleanly
   useEffect(() => {
     if (!fullscreen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -198,15 +185,16 @@ export function Product3DViewer({
     const r = sceneRefs.current;
     const s = r.aspectScale || 1;
     const hHalf = (dimensionsCm.height / 100) * 0.5;
+    const targetY = hHalf * 0.52;
     if (preset === 'iso') {
-      r.targetCamPos = new THREE.Vector3(0.42 * s, 0.34 * s, 0.44 * s);
-      r.targetLookAt = new THREE.Vector3(0, hHalf, 0);
+      r.targetCamPos = new THREE.Vector3(0.49 * s, 0.38 * s, 0.52 * s);
+      r.targetLookAt = new THREE.Vector3(0, targetY, 0);
     } else if (preset === 'front') {
-      r.targetCamPos = new THREE.Vector3(0.0, hHalf + 0.04, 0.54 * s);
-      r.targetLookAt = new THREE.Vector3(0, hHalf, 0);
+      r.targetCamPos = new THREE.Vector3(0.0, targetY + 0.04, 0.62 * s);
+      r.targetLookAt = new THREE.Vector3(0, targetY, 0);
     } else if (preset === 'top') {
-      r.targetCamPos = new THREE.Vector3(0.0, 0.6 * s, 0.08);
-      r.targetLookAt = new THREE.Vector3(0, hHalf, 0);
+      r.targetCamPos = new THREE.Vector3(0.0, 0.66 * s, 0.09);
+      r.targetLookAt = new THREE.Vector3(0, targetY, 0);
     } else if (preset === 'macro') {
       setAutoRotate(false);
       r.targetCamPos = new THREE.Vector3(0.24, hHalf + 0.09, 0.22);
@@ -252,11 +240,10 @@ export function Product3DViewer({
     return () => io.disconnect();
   }, []);
 
-  // Main Three.js WebGL scene setup & disposal
+  // Main Three.js WebGL studio scene setup & deterministic disposal
   useEffect(() => {
     if (!inView || !canvasHostRef.current) return;
     setCameraPreset('iso');
-    setThermalMode(false);
     setExploded(false);
     sceneRefs.current.targetCamPos = null;
     sceneRefs.current.targetLookAt = null;
@@ -268,17 +255,23 @@ export function Product3DViewer({
     if (reducedMotion) setAutoRotate(false);
 
     const w = host.clientWidth || 640;
-    const h = host.clientHeight || 460;
+    const h = host.clientHeight || 480;
     const calcAspectScale = (cw: number, ch: number) => {
       const ratio = cw / Math.max(1, ch);
-      return cw < 540 || ratio < 1.15 ? Math.min(1.56, Math.max(1.12, 1.24 / Math.max(ratio, 0.72))) : 1.0;
+      return cw < 540 || ratio < 1.15
+        ? Math.min(1.56, Math.max(1.12, 1.24 / Math.max(ratio, 0.72)))
+        : 1.0;
     };
     const aspectScale = calcAspectScale(w, h);
     sceneRefs.current.aspectScale = aspectScale;
 
     let stage: ReturnType<typeof createThreeStage>;
     try {
-      stage = createThreeStage(host, w, h, 1.6, 8);
+      stage = createThreeStage(host, w, h, {
+        showCompareGrid: false,
+        gridSize: 1.6,
+        envIntensity: 0.44,
+      });
     } catch {
       setWebglError('WebGL unavailable');
       setLoading(false);
@@ -293,17 +286,18 @@ export function Product3DViewer({
     renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
 
     const hMid = (dimensionsCm.height / 100) * 0.5;
-    camera.position.set(0.42 * aspectScale, 0.34 * aspectScale, 0.44 * aspectScale);
+    const targetY = hMid * 0.52;
+    camera.position.set(0.49 * aspectScale, 0.38 * aspectScale, 0.52 * aspectScale);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, hMid, 0);
+    controls.target.set(0, targetY, 0);
     controls.enableDamping = !reducedMotion;
     controls.dampingFactor = 0.06;
     controls.minDistance = 0.22;
     controls.maxDistance = 1.5;
     controls.maxPolarAngle = Math.PI * 0.49;
     controls.autoRotate = !reducedMotion && sceneRefs.current.autoRotate;
-    controls.autoRotateSpeed = 0.85;
+    controls.autoRotateSpeed = 0.8;
     controls.addEventListener('start', () => {
       sceneRefs.current.targetCamPos = null;
       sceneRefs.current.targetLookAt = null;
@@ -314,9 +308,9 @@ export function Product3DViewer({
       sceneRefs.current.dimsDirty = true;
     });
 
-    // Studio Lighting
-    const keyLight = new THREE.DirectionalLight('#FFF9F2', 2.15);
-    keyLight.position.set(1.2, 1.8, 1.1);
+    // Clean calibrated daylight studio softbox lighting (zero orange color cast)
+    const keyLight = new THREE.DirectionalLight('#FFFDF8', 2.05);
+    keyLight.position.set(1.2, 1.85, 1.15);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.near = 0.4;
@@ -328,12 +322,12 @@ export function Product3DViewer({
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight('#C9D4DE', 0.72);
-    fillLight.position.set(-1.3, 0.9, -0.8);
+    const fillLight = new THREE.DirectionalLight('#DCE6F0', 0.85);
+    fillLight.position.set(-1.3, 1.0, -0.8);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight('#E85D24', 0.42);
-    rimLight.position.set(0.1, 0.6, -1.5);
+    const rimLight = new THREE.DirectionalLight('#FFFFFF', 0.32);
+    rimLight.position.set(0.1, 0.7, -1.5);
     scene.add(rimLight);
     applyLightingPreset(keyLight, fillLight, rimLight, lightingRef.current);
 
@@ -348,8 +342,9 @@ export function Product3DViewer({
     const ownedMaterials: THREE.Material[] = [];
 
     setLoading(true);
-    setLoadProgress(30);
+    setLoadProgress(25);
     const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(getSharedDracoLoader());
     gltfLoader.load(
       glbUrl,
       (gltf) => {
@@ -394,7 +389,7 @@ export function Product3DViewer({
         sceneRefs.current.coreNodes = coreNodes;
         sceneRefs.current.concretePbr = concreteMat;
         sceneRefs.current.foamPbr = foamMat;
-        sceneRefs.current.dimsDirty = true;
+        sceneRefs.current.dimsDirty = sceneRefs.current.showDims;
         scene.add(loadedGroup);
         setLoadProgress(100);
         setLoading(false);
@@ -415,16 +410,15 @@ export function Product3DViewer({
     const ro = new ResizeObserver(() => {
       if (!host) return;
       const nw = host.clientWidth || 640;
-      const nh = host.clientHeight || 460;
+      const nh = host.clientHeight || 480;
       sceneRefs.current.aspectScale = calcAspectScale(nw, nh);
-      camera.aspect = nw / nh;
+      camera.aspect = nw / Math.max(1, nh);
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh, false);
       sceneRefs.current.dimsDirty = true;
     });
     ro.observe(host);
 
-    // Pre-allocated projection vectors (zero per-frame allocations, zero React state churn)
     const halfL = dimensionsCm.length / 200;
     const halfW = dimensionsCm.width / 200;
     const fullH = dimensionsCm.height / 100;
@@ -441,7 +435,7 @@ export function Product3DViewer({
         return;
       }
       const x = THREE.MathUtils.clamp(((tmpVec.x + 1) / 2) * cw, 64, cw - 64);
-      const y = THREE.MathUtils.clamp(((-tmpVec.y + 1) / 2) * ch, 26, ch - 48);
+      const y = THREE.MathUtils.clamp(((-tmpVec.y + 1) / 2) * ch, 28, ch - 72);
       el.style.opacity = '1';
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
     };
@@ -497,78 +491,179 @@ export function Product3DViewer({
         });
       }
       ownedMaterials.forEach((m) => m.dispose());
-      if (sceneRefs.current.thermalConcreteMat) {
-        sceneRefs.current.thermalConcreteMat.dispose();
-        sceneRefs.current.thermalConcreteMat = undefined;
-      }
-      if (sceneRefs.current.thermalCoreMat) {
-        sceneRefs.current.thermalCoreMat.dispose();
-        sceneRefs.current.thermalCoreMat = undefined;
-      }
+      keyLight.shadow?.map?.dispose();
+      keyLight.dispose();
+      fillLight.dispose();
+      rimLight.dispose();
       sceneRefs.current.concreteNodes = [];
       sceneRefs.current.coreNodes = [];
       sceneRefs.current.loadedGroup = null;
       stage.disposeStage();
     };
-  }, [inView, glbUrl, concreteMaterial, insulationCore, isSandwich, dimensionsCm.height, dimensionsCm.length, dimensionsCm.width]);
+  }, [
+    inView,
+    glbUrl,
+    concreteMaterial,
+    insulationCore,
+    isSandwich,
+    dimensionsCm.height,
+    dimensionsCm.length,
+    dimensionsCm.width,
+  ]);
 
   return (
     <div
       ref={containerRef}
-      className={`relative border border-[#383B40] bg-[#1C1E22] text-[#F3F1EC] select-none overflow-hidden ${
-        fullscreen ? 'fixed inset-0 z-[120]' : 'w-full'
+      className={`relative border border-[#CFCAC0] bg-[#FFFFFF] text-[#1C1E22] select-none overflow-hidden ${
+        fullscreen ? 'fixed inset-0 z-[120] border-0' : 'w-full'
       }`}
     >
-      {/* Top HUD Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#383B40] bg-[#2B2E33] px-3 py-2 text-xs">
-        <div className="flex items-center gap-2 font-mono-spec" dir="ltr">
-          <span className="inline-block h-2 w-2 rounded-full bg-[#E85D24]" />
-          <span className="font-semibold text-[#F3F1EC]">{sku}</span>
-          <span className="text-[#A8A59E]">
-            {dimensionsCm.width}×{dimensionsCm.height}×{dimensionsCm.length} cm
-          </span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1">
-          {(['iso', 'front', 'top', 'macro'] as CameraPreset[]).map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              onClick={() => applyCameraPreset(preset)}
-              className={`min-h-[44px] rounded-[2px] px-3 text-[11px] font-medium cursor-pointer transition-colors ${
-                cameraPreset === preset
-                  ? 'bg-[#E85D24] text-[#1C1E22] font-bold'
-                  : 'bg-[#383B40] text-[#F3F1EC] hover:bg-[#52565E]'
-              }`}
-            >
-              {preset === 'iso'
-                ? isAr ? 'منظور 3D' : '3D Iso'
-                : preset === 'front'
-                ? isAr ? 'واجهة' : 'Front'
-                : preset === 'top'
-                ? isAr ? 'الفتحات' : 'Top Voids'
-                : isAr ? 'فحص الخامة' : 'Macro Texture'}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 3D Canvas Stage */}
+      {/* Clean IKEA Studio Stage */}
       <div
-        role="img"
+        role="region"
         aria-label={`${title} (${sku}, ${dimensionsCm.width}x${dimensionsCm.height}x${dimensionsCm.length} cm)`}
-        className={`relative w-full bg-[radial-gradient(circle_at_center,#2B2E33_0%,#1C1E22_75%)] ${
+        className={`relative w-full bg-[radial-gradient(circle_at_center,#F6F4EF_0%,#EAE6DD_88%)] ${
           fullscreen
-            ? 'h-[calc(100vh-124px)]'
+            ? 'h-screen'
             : compact
-            ? 'h-[320px] sm:h-[380px]'
-            : 'h-[clamp(300px,46svh,420px)] lg:h-[520px]'
+            ? 'h-[340px] sm:h-[400px]'
+            : 'h-[clamp(360px,54svh,460px)] lg:h-[560px]'
         }`}
       >
+        {/* Flex-Wrapped Top Studio HUD Bar (zero overlap down to 320px) */}
+        <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex flex-wrap items-start justify-between gap-2">
+          <div className="flex flex-col items-start gap-2">
+            <div className="rounded-full border border-[#CFCAC0]/80 bg-[#FFFFFF]/90 px-2.5 sm:px-3 py-1 text-[11px] font-mono-spec text-[#1C1E22] backdrop-blur-sm">
+              <span dir="ltr" className="inline-flex items-center gap-1.5 sm:gap-2">
+                <span className="font-bold">{sku}</span>
+                <span className="text-[#52565E]">
+                  {dimensionsCm.width}×{dimensionsCm.height}×{dimensionsCm.length} cm
+                </span>
+              </span>
+            </div>
+
+            {!webglError && (
+              <button
+                type="button"
+                onClick={() => setTouchUnlocked((t) => !t)}
+                className="pointer-events-auto lg:hidden inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#CFCAC0] bg-[#FFFFFF]/92 px-3 text-[11px] font-semibold text-[#1C1E22] shadow-xs"
+              >
+                <Hand className="h-3.5 w-3.5 text-[#A8360E]" aria-hidden="true" />
+                <span>
+                  {touchUnlocked
+                    ? isAr ? 'قفل التمرير (3D)' : '3D Orbit On'
+                    : isAr ? 'تحريك 3D' : '3D Touch'}
+                </span>
+              </button>
+            )}
+          </div>
+
+          {/* Collapsible Engineering Inspection Drawer (top-end, closed by default) */}
+          <div className="pointer-events-auto flex flex-col items-end gap-2">
+            <button
+              type="button"
+              onClick={() => setInspectionOpen((o) => !o)}
+              aria-expanded={inspectionOpen}
+              aria-label={isAr ? 'أدوات الفحص الهندسي' : 'Inspection Tools'}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#CFCAC0] bg-[#FFFFFF]/92 px-3 sm:px-3.5 text-xs font-semibold text-[#1C1E22] shadow-xs backdrop-blur-sm hover:border-[#1C1E22] cursor-pointer"
+            >
+              {inspectionOpen ? (
+                <X className="h-3.5 w-3.5 text-[#A8360E]" aria-hidden="true" />
+              ) : (
+                <SlidersHorizontal className="h-3.5 w-3.5 text-[#52565E]" aria-hidden="true" />
+              )}
+              <span className="sm:hidden">{isAr ? 'الفحص الهندسي' : 'Inspect'}</span>
+              <span className="hidden sm:inline">{isAr ? 'أدوات الفحص الهندسي' : 'Inspection Tools'}</span>
+            </button>
+
+          {inspectionOpen && (
+            <div className="w-[min(290px,calc(100vw-2rem))] rounded-xl border border-[#CFCAC0] bg-[#FFFFFF]/96 p-3.5 shadow-md backdrop-blur-md space-y-3 text-xs">
+              <div>
+                <div className="mb-1.5 text-[11px] font-bold text-[#52565E]">
+                  {isAr ? 'زوايا الكاميرا' : 'Camera Angles'}
+                </div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {(['iso', 'front', 'top', 'macro'] as CameraPreset[]).map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => applyCameraPreset(preset)}
+                      className={`min-h-[40px] rounded-md px-2.5 text-[11px] font-semibold cursor-pointer border ${
+                        cameraPreset === preset
+                          ? 'border-[#1C1E22] bg-[#1C1E22] text-[#F3F1EC]'
+                          : 'border-[#CFCAC0] bg-[#F6F4EF] text-[#1C1E22] hover:border-[#52565E]'
+                      }`}
+                    >
+                      {preset === 'iso'
+                        ? isAr ? 'منظور 3D' : '3D Iso'
+                        : preset === 'front'
+                        ? isAr ? 'واجهة' : 'Front'
+                        : preset === 'top'
+                        ? isAr ? 'الفتحات' : 'Top Voids'
+                        : isAr ? 'فحص الخامة' : 'Macro Surface'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="mb-1.5 text-[11px] font-bold text-[#52565E]">
+                  {isAr ? 'الإضاءة والمعاينة' : 'Lighting & Overlay'}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLighting((l) => (l === 'studio' ? 'warehouse' : l === 'warehouse' ? 'daylight' : 'studio'))
+                    }
+                    className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-md border border-[#CFCAC0] bg-[#F6F4EF] px-2.5 text-[11px] font-medium text-[#1C1E22] cursor-pointer"
+                  >
+                    <Sun className="h-3.5 w-3.5 text-[#A8360E]" aria-hidden="true" />
+                    <span>
+                      {lighting === 'studio'
+                        ? isAr ? 'استوديو' : 'Studio'
+                        : lighting === 'warehouse'
+                        ? isAr ? 'مصنع' : 'Plant'
+                        : isAr ? 'نهار' : 'Daylight'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowDimensions((d) => !d)}
+                    className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-md border px-2.5 text-[11px] font-medium cursor-pointer ${
+                      showDimensions
+                        ? 'border-[#1C1E22] bg-[#1C1E22] text-[#F3F1EC]'
+                        : 'border-[#CFCAC0] bg-[#F6F4EF] text-[#1C1E22]'
+                    }`}
+                  >
+                    <Ruler className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{isAr ? 'الأبعاد' : 'Dimensions'}</span>
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowPhotoCompare((p) => !p)}
+                className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border px-3 text-xs font-bold cursor-pointer ${
+                  showPhotoCompare
+                    ? 'border-[#1C1E22] bg-[#E85D24] text-[#1C1E22]'
+                    : 'border-[#CFCAC0] bg-[#F6F4EF] text-[#1C1E22] hover:border-[#1C1E22]'
+                }`}
+              >
+                <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{isAr ? 'مقارنة بالصورة الفوتوغرافية' : 'Studio Photo Compare'}</span>
+              </button>
+            </div>
+            )}
+          </div>
+        </div>
+
         {webglError ? (
-          <div className="flex h-full flex-col items-center justify-center p-6 text-center bg-[#F3F1EC] text-[#1C1E22]">
-            <img src={mainPhoto} alt={title} className="max-h-60 object-contain mb-3" />
-            <div className="rounded-[2px] border border-[#B56B00] bg-[#F7EFE0] px-3 py-1.5 text-xs font-medium text-[#8A5000]">
+          <div className="flex h-full flex-col items-center justify-center p-6 text-center bg-[#F6F4EF] text-[#1C1E22]">
+            <img src={mainPhoto} alt={title} className="max-h-64 object-contain mb-3" />
+            <div className="rounded-md border border-[#CFCAC0] bg-[#FFFFFF] px-3.5 py-2 text-xs font-medium text-[#52565E]">
               {isAr
                 ? 'تم تفعيل العرض الفوتوغرافي الهندسي البديل (WebGL غير متاح على هذا المتصفح).'
                 : '3D WebGL paused — displaying studio photographic plate.'}
@@ -578,38 +673,40 @@ export function Product3DViewer({
           <>
             <div
               ref={canvasHostRef}
+              role="img"
+              aria-label={`${title} (${sku}, ${dimensionsCm.width}x${dimensionsCm.height}x${dimensionsCm.length} cm)`}
               className={`h-full w-full ${touchUnlocked ? 'touch-none' : 'touch-pan-y lg:touch-none'}`}
             />
 
             {loading && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#1C1E22]/90">
-                <div className="text-xs font-mono-spec text-[#C5C2BA] mb-2">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#F6F4EF]/85 backdrop-blur-xs">
+                <div className="text-xs font-medium text-[#52565E] mb-2">
                   {isAr ? 'جارٍ تحميل المجسم ثلاثي الأبعاد...' : 'Loading 3D Specimen...'} {loadProgress}%
                 </div>
-                <div className="h-1 w-48 bg-[#383B40]">
-                  <div className="h-full bg-[#E85D24] transition-all" style={{ width: `${loadProgress}%` }} />
+                <div className="h-1 w-48 overflow-hidden rounded-full bg-[#DDD8CE]">
+                  <div className="h-full bg-[#1C1E22] transition-all" style={{ width: `${loadProgress}%` }} />
                 </div>
               </div>
             )}
 
-            {/* Engineering Dimension Callouts Overlay (zero React re-renders; positioned via refs) */}
+            {/* Engineering Dimension Callouts (shown only when user enables Dimensions in Inspection Tools) */}
             {!loading && showDimensions && !showPhotoCompare && (
               <div className="pointer-events-none absolute inset-0 overflow-hidden" dir={isAr ? 'rtl' : 'ltr'}>
                 <div
                   ref={lenBadgeRef}
-                  className="absolute top-0 left-0 rounded-[2px] border border-[#E85D24] bg-[#1C1E22]/90 px-2 py-0.5 text-[11px] font-mono-spec text-[#F3F1EC] whitespace-nowrap"
+                  className="absolute top-0 left-0 rounded-full border border-[#CFCAC0] bg-[#FFFFFF]/92 px-2.5 py-0.5 text-[11px] font-mono-spec font-semibold text-[#1C1E22] shadow-xs whitespace-nowrap"
                 >
                   {isAr ? `الطول: ${dimensionsCm.length * 10} مم` : `L: ${dimensionsCm.length * 10} mm`}
                 </div>
                 <div
                   ref={widBadgeRef}
-                  className="absolute top-0 left-0 rounded-[2px] border border-[#E85D24] bg-[#1C1E22]/90 px-2 py-0.5 text-[11px] font-mono-spec text-[#F3F1EC] whitespace-nowrap"
+                  className="absolute top-0 left-0 rounded-full border border-[#CFCAC0] bg-[#FFFFFF]/92 px-2.5 py-0.5 text-[11px] font-mono-spec font-semibold text-[#1C1E22] shadow-xs whitespace-nowrap"
                 >
                   {isAr ? `العرض: ${dimensionsCm.width * 10} مم` : `W: ${dimensionsCm.width * 10} mm`}
                 </div>
                 <div
                   ref={hgtBadgeRef}
-                  className="absolute top-0 left-0 rounded-[2px] border border-[#CFCAC0] bg-[#1C1E22]/90 px-2 py-0.5 text-[11px] font-mono-spec text-[#F3F1EC] whitespace-nowrap"
+                  className="absolute top-0 left-0 rounded-full border border-[#CFCAC0] bg-[#FFFFFF]/92 px-2.5 py-0.5 text-[11px] font-mono-spec font-semibold text-[#1C1E22] shadow-xs whitespace-nowrap"
                 >
                   {isAr ? `الارتفاع: ${dimensionsCm.height * 10} مم` : `H: ${dimensionsCm.height * 10} mm`}
                 </div>
@@ -617,163 +714,84 @@ export function Product3DViewer({
             )}
 
             {showPhotoCompare && (
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#FFFFFF] p-4">
-                <img src={mainPhoto} alt={title} className="max-h-[82%] w-auto object-contain" />
-                <div className="mt-2 rounded-[2px] bg-[#1C1E22] px-3 py-1 text-[11px] text-[#F3F1EC]">
-                  {isAr ? 'الصورة الفوتوغرافية المرجعية الحقيقية من المصنع' : 'Real Studio Reference Photograph'}
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#FFFFFF] p-6">
+                <img src={mainPhoto} alt={title} className="max-h-[78%] w-auto object-contain" />
+                <div className="mt-3 rounded-full border border-[#CFCAC0] bg-[#F6F4EF] px-3.5 py-1 text-xs font-medium text-[#1C1E22]">
+                  {isAr ? 'الصورة الفوتوغرافية الحقيقية من المصنع' : 'Actual Studio Reference Photograph'}
                 </div>
               </div>
             )}
 
-            {/* Desktop Orbit Hint */}
-            {!loading && !showPhotoCompare && (
-              <div className="hidden lg:block pointer-events-none absolute bottom-2 end-3 rounded-[2px] bg-[#1C1E22]/80 px-2.5 py-1 text-[11px] text-[#C5C2BA]">
-                {isAr ? 'اسحب للدوران ٣٦٠° · مرّر للتقريب' : 'Drag to orbit 360° · Scroll to zoom'}
-              </div>
-            )}
+            {/* Minimal Bottom Studio Frosted Pill Dock (IKEA Reference) */}
+            <div className="pointer-events-none absolute inset-x-3 bottom-3.5 z-20 flex flex-wrap items-center justify-center gap-2">
+              <div className="pointer-events-auto inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[#CFCAC0] bg-[#FFFFFF]/92 px-2 py-1 shadow-sm backdrop-blur-md">
+                {hasExplodedCore && (
+                  <button
+                    type="button"
+                    onClick={() => setExploded((e) => !e)}
+                    className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs font-bold cursor-pointer transition-colors ${
+                      exploded
+                        ? 'bg-[#E85D24] text-[#1C1E22]'
+                        : 'bg-[#F6F4EF] text-[#1C1E22] hover:bg-[#EAE6DD]'
+                    }`}
+                  >
+                    <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{isAr ? 'تفكيك العازل' : 'Explode Core'}</span>
+                  </button>
+                )}
 
-            {/* Mobile Touch Orbit Unlock Banner */}
-            <button
-              type="button"
-              onClick={() => setTouchUnlocked(!touchUnlocked)}
-              className="lg:hidden absolute bottom-2 start-2 z-10 inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#63676F] bg-[#1C1E22]/90 px-3 text-[11px] text-[#F3F1EC]"
-            >
-              <Hand className="h-3.5 w-3.5 text-[#E85D24]" aria-hidden="true" />
-              <span>
-                {touchUnlocked
-                  ? isAr ? 'قفل التمرير (3D نشط)' : '3D Orbit Active'
-                  : isAr ? 'تفعيل تحريك 3D باللمس' : 'Unlock 3D Touch'}
-              </span>
-            </button>
+                <button
+                  type="button"
+                  onClick={() => setAutoRotate((a) => !a)}
+                  aria-label={isAr ? 'تشغيل أو إيقاف الدوران التلقائي' : 'Toggle auto-rotate'}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#1C1E22] hover:bg-[#F6F4EF] cursor-pointer"
+                >
+                  {autoRotate ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => adjustZoom(0.82)}
+                  aria-label={isAr ? 'تقريب الكاميرا' : 'Zoom in'}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#1C1E22] hover:bg-[#F6F4EF] cursor-pointer"
+                >
+                  <ZoomIn className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => adjustZoom(1.22)}
+                  aria-label={isAr ? 'إبعاد الكاميرا' : 'Zoom out'}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#1C1E22] hover:bg-[#F6F4EF] cursor-pointer"
+                >
+                  <ZoomOut className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={rotateBy90}
+                  aria-label={isAr ? 'تدوير 90 درجة' : 'Rotate 90 degrees'}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#1C1E22] hover:bg-[#F6F4EF] cursor-pointer"
+                >
+                  <RotateCw className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => applyCameraPreset('iso')}
+                  aria-label={isAr ? 'إعادة ضبط الكاميرا' : 'Reset camera'}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#1C1E22] hover:bg-[#F6F4EF] cursor-pointer"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFullscreen((f) => !f)}
+                  aria-label={isAr ? 'ملء الشاشة' : 'Toggle fullscreen'}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#1C1E22] hover:bg-[#F6F4EF] cursor-pointer"
+                >
+                  {fullscreen ? <Minimize2 className="h-4 w-4" aria-hidden="true" /> : <Maximize2 className="h-4 w-4" aria-hidden="true" />}
+                </button>
+              </div>
+            </div>
           </>
         )}
-      </div>
-
-      {/* Bottom Controls Toolbar (all >= 44px touch targets + keyboard Zoom/Rotate) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#383B40] bg-[#2B2E33] px-3 py-2 text-xs">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {hasExplodedCore && (
-            <button
-              type="button"
-              onClick={() => setExploded(!exploded)}
-              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border px-3 text-[11px] font-semibold cursor-pointer ${
-                exploded
-                  ? 'border-[#E85D24] bg-[#E85D24] text-[#1C1E22]'
-                  : 'border-[#63676F] bg-[#383B40] text-[#F3F1EC]'
-              }`}
-            >
-              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{isAr ? 'تفكيك العازل' : 'Explode Core'}</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => setThermalMode(!thermalMode)}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border px-3 text-[11px] font-semibold cursor-pointer ${
-              thermalMode
-                ? 'border-[#E85D24] bg-[#E85D24] text-[#1C1E22]'
-                : 'border-[#63676F] bg-[#383B40] text-[#F3F1EC]'
-            }`}
-          >
-            <Flame className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{isAr ? 'التدرج الحراري' : 'Thermal Gradient'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowDimensions(!showDimensions)}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border px-3 text-[11px] cursor-pointer ${
-              showDimensions
-                ? 'border-[#E85D24] bg-[#1C1E22] text-[#F27642]'
-                : 'border-[#63676F] bg-[#383B40] text-[#F3F1EC]'
-            }`}
-          >
-            <Ruler className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{isAr ? 'الأبعاد' : 'Dimensions'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowPhotoCompare(!showPhotoCompare)}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border px-3 text-[11px] cursor-pointer ${
-              showPhotoCompare
-                ? 'border-[#E85D24] bg-[#E85D24] text-[#1C1E22] font-bold'
-                : 'border-[#63676F] bg-[#383B40] text-[#F3F1EC]'
-            }`}
-          >
-            <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{isAr ? 'مقارنة بالصورة' : 'Photo Compare'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              setLighting((l) => (l === 'studio' ? 'warehouse' : l === 'warehouse' ? 'daylight' : 'studio'))
-            }
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#63676F] bg-[#383B40] px-3 text-[11px] text-[#F3F1EC] cursor-pointer"
-          >
-            <Sun className="h-3.5 w-3.5 text-[#F27642]" aria-hidden="true" />
-            <span>
-              {lighting === 'studio'
-                ? isAr ? 'إضاءة استوديو' : 'Studio'
-                : lighting === 'warehouse'
-                ? isAr ? 'مصنع' : 'Plant'
-                : isAr ? 'نهار' : 'Daylight'}
-            </span>
-          </button>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1">
-          <button
-            type="button"
-            onClick={() => adjustZoom(0.82)}
-            aria-label={isAr ? 'تقريب الكاميرا' : 'Zoom in'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#63676F] bg-[#383B40] text-[#F3F1EC] cursor-pointer"
-          >
-            <ZoomIn className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => adjustZoom(1.22)}
-            aria-label={isAr ? 'إبعاد الكاميرا' : 'Zoom out'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#63676F] bg-[#383B40] text-[#F3F1EC] cursor-pointer"
-          >
-            <ZoomOut className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={rotateBy90}
-            aria-label={isAr ? 'تدوير 90 درجة' : 'Rotate 90 degrees'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#63676F] bg-[#383B40] text-[#F3F1EC] cursor-pointer"
-          >
-            <RotateCw className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setAutoRotate(!autoRotate)}
-            aria-label={isAr ? 'تشغيل/إيقاف الدوران التلقائي' : 'Toggle auto-rotate'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#63676F] bg-[#383B40] text-[#F3F1EC] cursor-pointer"
-          >
-            {autoRotate ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => applyCameraPreset('iso')}
-            aria-label={isAr ? 'إعادة ضبط الكاميرا' : 'Reset camera'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#63676F] bg-[#383B40] text-[#F3F1EC] cursor-pointer"
-          >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setFullscreen(!fullscreen)}
-            aria-label={isAr ? 'ملء الشاشة' : 'Toggle fullscreen'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#63676F] bg-[#383B40] text-[#F3F1EC] cursor-pointer"
-          >
-            {fullscreen ? <Minimize2 className="h-4 w-4" aria-hidden="true" /> : <Maximize2 className="h-4 w-4" aria-hidden="true" />}
-          </button>
-        </div>
       </div>
     </div>
   );

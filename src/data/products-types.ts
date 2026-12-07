@@ -42,7 +42,7 @@ export interface ProductFamily {
   applicationsEn: string[];
   mainPhoto: string;
   galleryPhotos: string[];
-  concreteMaterial: 'cement' | 'volcanic';
+  concreteMaterial: 'cement' | 'volcanic' | 'volcanic-ash';
   hasExplodedCore: boolean;
   isNewRelease?: boolean;
   variants: ProductVariant[];

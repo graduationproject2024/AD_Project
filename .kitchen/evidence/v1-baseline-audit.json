@@ -1,0 +1,41 @@
+{
+  "routes": {
+    "home-1440": {
+      "url": "http://localhost:3090/",
+      "h1": "هندسة البلوك الأسمنتي والبركاني بدقة المصنع الآلي"
+    },
+    "products-1440": {
+      "url": "http://localhost:3090/products",
+      "h1": "منتجات البلوك الأسمنتي والبركاني"
+    },
+    "showroom-1440": {
+      "url": "http://localhost:3090/showroom",
+      "h1": "المعرض التفاعلي ثلاثي الأبعاد لمصنع أنس الدهلوي"
+    },
+    "about-1440": {
+      "url": "http://localhost:3090/about",
+      "h1": "مصنع أنس الدهلوي للمنتجات الأسمنتية والبركانية"
+    },
+    "manufacturing-1440": {
+      "url": "http://localhost:3090/manufacturing",
+      "h1": "التصنيع الآلي، ضبط الجودة، وشهادات الآيزو"
+    },
+    "quote-1440": {
+      "url": "http://localhost:3090/quote",
+      "h1": "طلب تسعير توريد للمشاريع والمقاولين"
+    }
+  },
+  "quoteTests": {
+    "emptyBasketError": null,
+    "arabicPhoneError": null,
+    "directLocalPost": {
+      "status": 201,
+      "body": {
+        "ok": true,
+        "referenceId": "ADQ-20261205-EC74AEE48B",
+        "status": "New",
+        "createdAt": "2026-12-05T13:30:59.193Z"
+      }
+    }
+  }
+}

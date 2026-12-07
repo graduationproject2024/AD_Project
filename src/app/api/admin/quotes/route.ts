@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { listQuoteRequests, updateQuoteStatus, type QuoteStatus } from '@/lib/quotes-db';
+import { detectRequestLocale, resolveApiError, type QuoteLocale } from '@/lib/quote-validation';
 import {
   checkRateLimit,
   constantTimeEqual,
@@ -17,15 +18,18 @@ function getConfiguredToken(): string | null {
   return tok;
 }
 
-function authorizeAdmin(req: NextRequest): { ok: true } | { ok: false; res: NextResponse } {
+function authorizeAdmin(
+  req: NextRequest,
+  locale: QuoteLocale
+): { ok: true } | { ok: false; res: NextResponse } {
   const configured = getConfiguredToken();
   if (!configured) {
     return {
       ok: false,
-      res: NextResponse.json(
-        { ok: false, error: 'Admin access is not configured on the server.' },
-        { status: 503, headers: NO_STORE_HEADERS }
-      ),
+      res: NextResponse.json(resolveApiError('UNCONFIGURED', locale), {
+        status: 503,
+        headers: NO_STORE_HEADERS,
+      }),
     };
   }
 
@@ -33,10 +37,10 @@ function authorizeAdmin(req: NextRequest): { ok: true } | { ok: false; res: Next
   if (isRateLimited('admin:authfail', clientKey, 8, 15 * 60 * 1000)) {
     return {
       ok: false,
-      res: NextResponse.json(
-        { ok: false, error: 'Too many failed authentication attempts. Wait 15 minutes.' },
-        { status: 429, headers: NO_STORE_HEADERS }
-      ),
+      res: NextResponse.json(resolveApiError('RATE_LIMITED', locale), {
+        status: 429,
+        headers: NO_STORE_HEADERS,
+      }),
     };
   }
 
@@ -49,10 +53,10 @@ function authorizeAdmin(req: NextRequest): { ok: true } | { ok: false; res: Next
     const allowed = checkRateLimit('admin:authfail', clientKey, 8, 15 * 60 * 1000);
     return {
       ok: false,
-      res: NextResponse.json(
-        { ok: false, error: allowed ? 'Unauthorized' : 'Too many failed authentication attempts. Wait 15 minutes.' },
-        { status: allowed ? 401 : 429, headers: NO_STORE_HEADERS }
-      ),
+      res: NextResponse.json(resolveApiError(allowed ? 'UNAUTHORIZED' : 'RATE_LIMITED', locale), {
+        status: allowed ? 401 : 429,
+        headers: NO_STORE_HEADERS,
+      }),
     };
   }
 
@@ -69,7 +73,11 @@ function safeParseItems(raw: string) {
 }
 
 export async function GET(req: NextRequest) {
-  const auth = authorizeAdmin(req);
+  const locale = detectRequestLocale({
+    queryLang: req.nextUrl.searchParams.get('lang'),
+    acceptLanguage: req.headers.get('accept-language'),
+  });
+  const auth = authorizeAdmin(req, locale);
   if (!auth.ok) return auth.res;
 
   try {
@@ -81,63 +89,92 @@ export async function GET(req: NextRequest) {
     }));
     return NextResponse.json({ ok: true, count: rows.length, quotes: rows }, { headers: NO_STORE_HEADERS });
   } catch {
-    return NextResponse.json(
-      { ok: false, error: 'Failed to load quotation requests.' },
-      { status: 500, headers: NO_STORE_HEADERS }
-    );
+    return NextResponse.json(resolveApiError('SERVER_ERROR', locale), {
+      status: 500,
+      headers: NO_STORE_HEADERS,
+    });
   }
 }
 
 export async function PATCH(req: NextRequest) {
+  const headerLocale = detectRequestLocale({
+    queryLang: req.nextUrl.searchParams.get('lang'),
+    acceptLanguage: req.headers.get('accept-language'),
+  });
+
   if (!verifySameOriginRequest(req)) {
-    return NextResponse.json({ ok: false, error: 'Invalid request origin.' }, { status: 403, headers: NO_STORE_HEADERS });
+    return NextResponse.json(resolveApiError('INVALID_ORIGIN', headerLocale), {
+      status: 403,
+      headers: NO_STORE_HEADERS,
+    });
   }
-  const auth = authorizeAdmin(req);
+  const auth = authorizeAdmin(req, headerLocale);
   if (!auth.ok) return auth.res;
 
   const contentType = req.headers.get('content-type')?.toLowerCase() || '';
   if (!contentType.includes('application/json')) {
-    return NextResponse.json(
-      { ok: false, error: 'Content-Type must be application/json.' },
-      { status: 415, headers: NO_STORE_HEADERS }
-    );
+    return NextResponse.json(resolveApiError('BAD_CONTENT_TYPE', headerLocale), {
+      status: 415,
+      headers: NO_STORE_HEADERS,
+    });
   }
 
   let body: Record<string, unknown>;
   try {
     const rawText = await req.text();
     if (rawText.length > 32768) {
-      return NextResponse.json({ ok: false, error: 'Payload too large.' }, { status: 413, headers: NO_STORE_HEADERS });
+      return NextResponse.json(resolveApiError('PAYLOAD_TOO_LARGE', headerLocale), {
+        status: 413,
+        headers: NO_STORE_HEADERS,
+      });
     }
     const parsed = JSON.parse(rawText);
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-      return NextResponse.json({ ok: false, error: 'Invalid JSON payload.' }, { status: 400, headers: NO_STORE_HEADERS });
+      return NextResponse.json(resolveApiError('INVALID_JSON', headerLocale), {
+        status: 400,
+        headers: NO_STORE_HEADERS,
+      });
     }
     body = parsed as Record<string, unknown>;
   } catch {
-    return NextResponse.json({ ok: false, error: 'Malformed JSON payload.' }, { status: 400, headers: NO_STORE_HEADERS });
+    return NextResponse.json(resolveApiError('INVALID_JSON', headerLocale), {
+      status: 400,
+      headers: NO_STORE_HEADERS,
+    });
   }
+
+  const locale = detectRequestLocale({
+    bodyLocale: body.locale,
+    queryLang: req.nextUrl.searchParams.get('lang'),
+    acceptLanguage: req.headers.get('accept-language'),
+  });
 
   const id = typeof body.id === 'string' ? body.id.trim() : '';
   const status = typeof body.status === 'string' ? (body.status.trim() as QuoteStatus) : ('' as QuoteStatus);
   if (!id || !VALID_STATUSES.includes(status)) {
-    return NextResponse.json({ ok: false, error: 'Valid id and status required.' }, { status: 400, headers: NO_STORE_HEADERS });
+    return NextResponse.json(resolveApiError('INVALID_STATUS', locale), {
+      status: 400,
+      headers: NO_STORE_HEADERS,
+    });
   }
 
   try {
     const notes = typeof body.adminNotes === 'string' ? body.adminNotes : undefined;
     const updated = updateQuoteStatus(id, status, notes);
     if (!updated) {
-      return NextResponse.json({ ok: false, error: 'Quote request not found.' }, { status: 404, headers: NO_STORE_HEADERS });
+      return NextResponse.json(resolveApiError('NOT_FOUND', locale), {
+        status: 404,
+        headers: NO_STORE_HEADERS,
+      });
     }
     return NextResponse.json(
       { ok: true, quote: { ...updated, items: safeParseItems(updated.items_json) } },
       { headers: NO_STORE_HEADERS }
     );
   } catch {
-    return NextResponse.json(
-      { ok: false, error: 'Unable to update quotation request.' },
-      { status: 500, headers: NO_STORE_HEADERS }
-    );
+    return NextResponse.json(resolveApiError('SERVER_ERROR', locale), {
+      status: 500,
+      headers: NO_STORE_HEADERS,
+    });
   }
 }

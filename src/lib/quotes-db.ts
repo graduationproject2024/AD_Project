@@ -2,8 +2,10 @@ import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { normalizeAndValidatePhone, normalizeDigits } from './quote-validation';
 
 export type QuoteStatus = 'New' | 'Under Review' | 'Contacted' | 'Quotation Sent' | 'Closed';
+export type NotificationStatus = 'email_dispatched' | 'webhook_dispatched' | 'portal_only';
 
 export interface QuoteItemInput {
   sku: string;
@@ -19,28 +21,59 @@ export interface QuoteRecord {
   company_name: string;
   customer_type: string;
   phone: string;
+  phone_normalized: string;
   email: string;
   project_name: string;
   project_location: string;
   delivery_city: string;
   expected_date: string;
+  delivery_window: string;
   notes: string;
   items_json: string;
   status: QuoteStatus;
   admin_notes: string;
+  idempotency_key: string | null;
+  notification_status: NotificationStatus;
   created_at: string;
   updated_at: string;
 }
 
-const dataDir = path.join(process.cwd(), '.data');
-const dbPath = path.join(dataDir, 'quotes.sqlite');
-
 let dbInstance: DatabaseSync | null = null;
+let cachedDbPath = '';
+
+function resolveDbPath(): string {
+  const envPath = process.env.DATABASE_PATH?.trim();
+  if (envPath) return path.resolve(envPath);
+  return path.join(process.cwd(), '.data', 'quotes.sqlite');
+}
+
+function ensureColumn(
+  db: DatabaseSync,
+  existingCols: Set<string>,
+  colName: string,
+  definitionSql: string
+): void {
+  if (!existingCols.has(colName)) {
+    db.exec(`ALTER TABLE quotation_requests ADD COLUMN ${colName} ${definitionSql};`);
+    existingCols.add(colName);
+  }
+}
 
 function getDb(): DatabaseSync {
-  if (dbInstance) return dbInstance;
-  fs.mkdirSync(dataDir, { recursive: true });
-  const db = new DatabaseSync(dbPath);
+  const targetPath = resolveDbPath();
+  if (dbInstance && cachedDbPath === targetPath) return dbInstance;
+
+  if (dbInstance) {
+    try {
+      dbInstance.close();
+    } catch {
+      // Ignore close failure when rebinding test DATABASE_PATH
+    }
+    dbInstance = null;
+  }
+
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  const db = new DatabaseSync(targetPath);
   db.exec(`
     PRAGMA journal_mode = WAL;
     CREATE TABLE IF NOT EXISTS quotation_requests (
@@ -62,8 +95,37 @@ function getDb(): DatabaseSync {
       updated_at TEXT NOT NULL
     );
   `);
+
+  const tableInfo = db.prepare('PRAGMA table_info(quotation_requests)').all() as { name: string }[];
+  const cols = new Set(tableInfo.map((c) => c.name));
+
+  // Idempotent non-destructive migration preserving any pre-existing production rows
+  ensureColumn(db, cols, 'idempotency_key', 'TEXT');
+  ensureColumn(db, cols, 'phone_normalized', "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, cols, 'delivery_window', "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, cols, 'notification_status', "TEXT NOT NULL DEFAULT 'portal_only'");
+
+  db.exec(`
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_quotes_idempotency_key
+      ON quotation_requests(idempotency_key)
+      WHERE idempotency_key IS NOT NULL AND idempotency_key != '';
+  `);
+
   dbInstance = db;
+  cachedDbPath = targetPath;
   return db;
+}
+
+export function closeQuotesDb(): void {
+  if (dbInstance) {
+    try {
+      dbInstance.close();
+    } catch {
+      // ignore
+    }
+    dbInstance = null;
+    cachedDbPath = '';
+  }
 }
 
 export function generateQuoteRef(): string {
@@ -82,12 +144,17 @@ export function pingQuotesDb(): boolean {
 }
 
 export function validateSaudiOrIntlPhone(raw: string): boolean {
-  const clean = raw.replace(/[\s\-()]/g, '');
-  // Saudi formats: 05XXXXXXXX, +9665XXXXXXXX, 009665XXXXXXXX, or general E.164 (8..15 digits)
-  return /^(?:\+?9665\d{8}|05\d{8}|009665\d{8}|\+?[1-9]\d{7,14})$/.test(clean);
+  return normalizeAndValidatePhone(raw).valid;
 }
 
-export function createQuoteRequest(input: {
+function sanitizeIdempotencyKey(raw?: string): string | null {
+  if (!raw || typeof raw !== 'string') return null;
+  const trimmed = raw.trim().slice(0, 80);
+  if (!trimmed || !/^[A-Za-z0-9_.:-]{8,80}$/.test(trimmed)) return null;
+  return trimmed;
+}
+
+export interface CreateQuoteInput {
   customerName: string;
   companyName?: string;
   customerType?: string;
@@ -97,36 +164,104 @@ export function createQuoteRequest(input: {
   projectLocation?: string;
   deliveryCity?: string;
   expectedDate?: string;
+  deliveryWindow?: string;
   notes?: string;
+  idempotencyKey?: string;
+  notificationStatus?: NotificationStatus;
   items: QuoteItemInput[];
-}): QuoteRecord {
+}
+
+export function createQuoteRequestIdempotent(input: CreateQuoteInput): {
+  record: QuoteRecord;
+  deduplicated: boolean;
+} {
   const db = getDb();
   const id = generateQuoteRef();
   const now = new Date().toISOString();
-  const stmt = db.prepare(`
-    INSERT INTO quotation_requests (
-      id, customer_name, company_name, customer_type, phone, email,
-      project_name, project_location, delivery_city, expected_date,
-      notes, items_json, status, admin_notes, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New', '', ?, ?)
-  `);
-  stmt.run(
-    id,
-    String(input.customerName ?? '').trim().slice(0, 120),
-    String(input.companyName ?? '').trim().slice(0, 140),
-    String(input.customerType ?? 'contractor').trim().slice(0, 50),
-    String(input.phone ?? '').trim().slice(0, 32),
-    String(input.email ?? '').trim().slice(0, 120),
-    String(input.projectName ?? '').trim().slice(0, 140),
-    String(input.projectLocation ?? '').trim().slice(0, 160),
-    String(input.deliveryCity ?? '').trim().slice(0, 80),
-    String(input.expectedDate ?? '').trim().slice(0, 32),
-    String(input.notes ?? '').trim().slice(0, 1000),
-    JSON.stringify(input.items),
+  const phoneRaw = normalizeDigits(String(input.phone ?? '')).trim().slice(0, 32);
+  const parsedPhone = normalizeAndValidatePhone(phoneRaw);
+  const phoneNormalized = parsedPhone.valid ? parsedPhone.normalized : phoneRaw;
+  const cleanKey = sanitizeIdempotencyKey(input.idempotencyKey);
+  const notificationStatus: NotificationStatus = input.notificationStatus ?? 'portal_only';
+
+  db.exec('BEGIN IMMEDIATE;');
+  try {
+    if (cleanKey) {
+      const existing = db
+        .prepare('SELECT * FROM quotation_requests WHERE idempotency_key = ?')
+        .get(cleanKey) as unknown as QuoteRecord | undefined;
+      if (existing) {
+        db.exec('COMMIT;');
+        return { record: existing, deduplicated: true };
+      }
+    }
+
+    const stmt = db.prepare(`
+      INSERT INTO quotation_requests (
+        id, customer_name, company_name, customer_type, phone, phone_normalized, email,
+        project_name, project_location, delivery_city, expected_date, delivery_window,
+        notes, items_json, status, admin_notes, idempotency_key, notification_status,
+        created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New', '', ?, ?, ?, ?)
+    `);
+
+    stmt.run(
+      id,
+      String(input.customerName ?? '').trim().slice(0, 120),
+      String(input.companyName ?? '').trim().slice(0, 140),
+      String(input.customerType ?? 'contractor').trim().slice(0, 50),
+      phoneRaw,
+      phoneNormalized.slice(0, 32),
+      String(input.email ?? '').trim().slice(0, 120),
+      String(input.projectName ?? '').trim().slice(0, 140),
+      String(input.projectLocation ?? '').trim().slice(0, 160),
+      String(input.deliveryCity ?? '').trim().slice(0, 80),
+      normalizeDigits(String(input.expectedDate ?? '')).trim().slice(0, 32),
+      String(input.deliveryWindow ?? '').trim().slice(0, 40),
+      String(input.notes ?? '').trim().slice(0, 1000),
+      JSON.stringify(input.items),
+      cleanKey,
+      notificationStatus,
+      now,
+      now
+    );
+
+    const inserted = db
+      .prepare('SELECT * FROM quotation_requests WHERE id = ?')
+      .get(id) as unknown as QuoteRecord;
+
+    db.exec('COMMIT;');
+    return { record: inserted, deduplicated: false };
+  } catch (err) {
+    try {
+      db.exec('ROLLBACK;');
+    } catch {
+      // Ignore rollback error if transaction wasn't open
+    }
+    if (cleanKey) {
+      const raceExisting = db
+        .prepare('SELECT * FROM quotation_requests WHERE idempotency_key = ?')
+        .get(cleanKey) as unknown as QuoteRecord | undefined;
+      if (raceExisting) {
+        return { record: raceExisting, deduplicated: true };
+      }
+    }
+    throw err;
+  }
+}
+
+export function createQuoteRequest(input: CreateQuoteInput): QuoteRecord {
+  return createQuoteRequestIdempotent(input).record;
+}
+
+export function updateQuoteNotificationStatus(id: string, status: NotificationStatus): void {
+  const db = getDb();
+  const now = new Date().toISOString();
+  db.prepare('UPDATE quotation_requests SET notification_status = ?, updated_at = ? WHERE id = ?').run(
+    status,
     now,
-    now
+    id
   );
-  return db.prepare('SELECT * FROM quotation_requests WHERE id = ?').get(id) as unknown as QuoteRecord;
 }
 
 export function listQuoteRequests(filter?: { status?: string; search?: string }): QuoteRecord[] {
@@ -139,11 +274,12 @@ export function listQuoteRequests(filter?: { status?: string; search?: string })
     params.push(filter.status);
   }
   if (filter?.search && filter.search.trim().length > 0) {
-    const q = `%${filter.search.trim().toLowerCase()}%`;
+    const normalizedSearch = normalizeDigits(filter.search.trim()).toLowerCase();
+    const q = `%${normalizedSearch}%`;
     clauses.push(
-      '(LOWER(id) LIKE ? OR LOWER(customer_name) LIKE ? OR LOWER(company_name) LIKE ? OR LOWER(phone) LIKE ? OR LOWER(delivery_city) LIKE ? OR LOWER(project_name) LIKE ?)'
+      '(LOWER(id) LIKE ? OR LOWER(customer_name) LIKE ? OR LOWER(company_name) LIKE ? OR LOWER(phone) LIKE ? OR LOWER(phone_normalized) LIKE ? OR LOWER(delivery_city) LIKE ? OR LOWER(project_name) LIKE ?)'
     );
-    params.push(q, q, q, q, q, q);
+    params.push(q, q, q, q, q, q, q);
   }
 
   const whereSql = clauses.length > 0 ? `WHERE ${clauses.join(' AND ')}` : '';
@@ -167,6 +303,8 @@ export function updateQuoteStatus(id: string, status: QuoteStatus, adminNotes?: 
 
 export function getQuoteByRef(id: string): QuoteRecord | null {
   const db = getDb();
-  const row = db.prepare('SELECT * FROM quotation_requests WHERE id = ?').get(id) as unknown as QuoteRecord | undefined;
+  const row = db
+    .prepare('SELECT * FROM quotation_requests WHERE id = ?')
+    .get(normalizeDigits(id).trim().toUpperCase()) as unknown as QuoteRecord | undefined;
   return row ?? null;
 }

@@ -15,3 +15,5 @@ pnpm-debug.log*
 .kitchen/evidence/dahlawi-live/
 .kitchen/evidence/pdf-pages/
 .kitchen/3d-sources/*.jpg
+__pycache__/
+*.pyc

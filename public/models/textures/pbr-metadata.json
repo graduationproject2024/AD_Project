@@ -1,46 +1,282 @@
 [
   {
     "name": "cement",
-    "source": "cement-solid.jpg",
-    "crop_box": [
-      3924,
-      2248,
+    "resolution": [
       512,
       512
     ],
-    "score": 36.25
+    "target_rgb": [
+      144,
+      147,
+      149
+    ],
+    "actual_mean_rgb": [
+      143.5,
+      146.5,
+      148.5
+    ],
+    "normal_strength": 0.65,
+    "normal_std": 8.02,
+    "rough_range": [
+      0.88,
+      0.97
+    ],
+    "orm_channels": "R=AO, G=Roughness, B=0 Metalness",
+    "files": {
+      "albedo": {
+        "file": "cement-albedo.webp",
+        "bytes": 79636
+      },
+      "normal": {
+        "file": "cement-normal.webp",
+        "bytes": 94034
+      },
+      "orm": {
+        "file": "cement-orm.webp",
+        "bytes": 18010
+      }
+    },
+    "source": "cement-solid.jpg",
+    "boxes": [
+      [
+        3340,
+        620,
+        560,
+        960
+      ],
+      [
+        3630,
+        1580,
+        290,
+        960
+      ]
+    ],
+    "physical_cm": 15.0,
+    "uv_scale": 6.67,
+    "num_patches": 672
   },
   {
     "name": "volcanic",
-    "source": "volcanic-solid.jpg",
-    "crop_box": [
-      1236,
-      2344,
+    "resolution": [
       512,
       512
     ],
-    "score": 36.74
+    "target_rgb": [
+      62,
+      65,
+      69
+    ],
+    "actual_mean_rgb": [
+      61.5,
+      64.5,
+      68.5
+    ],
+    "normal_strength": 0.8,
+    "normal_std": 7.85,
+    "rough_range": [
+      0.89,
+      0.98
+    ],
+    "orm_channels": "R=AO, G=Roughness, B=0 Metalness",
+    "files": {
+      "albedo": {
+        "file": "volcanic-albedo.webp",
+        "bytes": 60742
+      },
+      "normal": {
+        "file": "volcanic-normal.webp",
+        "bytes": 86364
+      },
+      "orm": {
+        "file": "volcanic-orm.webp",
+        "bytes": 28726
+      }
+    },
+    "source": "volcanic-solid.jpg",
+    "boxes": [
+      [
+        3290,
+        660,
+        610,
+        1360
+      ]
+    ],
+    "physical_cm": 11.0,
+    "uv_scale": 9.09,
+    "num_patches": 36
+  },
+  {
+    "name": "volcanic-ash",
+    "resolution": [
+      512,
+      512
+    ],
+    "target_rgb": [
+      122,
+      126,
+      130
+    ],
+    "actual_mean_rgb": [
+      121.5,
+      125.5,
+      129.5
+    ],
+    "normal_strength": 0.78,
+    "normal_std": 10.34,
+    "rough_range": [
+      0.88,
+      0.97
+    ],
+    "orm_channels": "R=AO, G=Roughness, B=0 Metalness",
+    "files": {
+      "albedo": {
+        "file": "volcanic-ash-albedo.webp",
+        "bytes": 60814
+      },
+      "normal": {
+        "file": "volcanic-ash-normal.webp",
+        "bytes": 79566
+      },
+      "orm": {
+        "file": "volcanic-ash-orm.webp",
+        "bytes": 31774
+      }
+    },
+    "source": "volcanic-six-hole.jpg",
+    "boxes": [
+      [
+        150,
+        342,
+        810,
+        26
+      ],
+      [
+        185,
+        488,
+        750,
+        28
+      ],
+      [
+        185,
+        628,
+        750,
+        26
+      ],
+      [
+        124,
+        362,
+        54,
+        92
+      ],
+      [
+        124,
+        556,
+        54,
+        92
+      ]
+    ],
+    "physical_cm": 11.0,
+    "uv_scale": 9.09,
+    "num_patches": 1504
   },
   {
     "name": "eps-white",
-    "source": "cement-insulated-white.jpg",
-    "crop_box": [
-      3684,
-      1912,
-      220,
-      220
+    "resolution": [
+      512,
+      512
     ],
-    "score": 47.72
+    "target_rgb": [
+      236,
+      236,
+      233
+    ],
+    "actual_mean_rgb": [
+      235.5,
+      235.5,
+      232.5
+    ],
+    "normal_strength": 0.28,
+    "normal_std": 2.64,
+    "rough_range": [
+      0.76,
+      0.88
+    ],
+    "orm_channels": "R=AO, G=Roughness, B=0 Metalness",
+    "files": {
+      "albedo": {
+        "file": "eps-white-albedo.webp",
+        "bytes": 5288
+      },
+      "normal": {
+        "file": "eps-white-normal.webp",
+        "bytes": 30922
+      },
+      "orm": {
+        "file": "eps-white-orm.webp",
+        "bytes": 10842
+      }
+    },
+    "source": "cement-insulated-white.jpg",
+    "boxes": [
+      [
+        3728,
+        1400,
+        106,
+        1500
+      ]
+    ],
+    "physical_cm": 12.0,
+    "uv_scale": 8.33,
+    "num_patches": 264
   },
   {
     "name": "xps-blue",
-    "source": "cement-insulated-jafali.jpg",
-    "crop_box": [
-      3865,
-      1192,
-      200,
-      200
+    "resolution": [
+      512,
+      512
     ],
-    "score": 165.47
+    "target_rgb": [
+      146,
+      188,
+      210
+    ],
+    "actual_mean_rgb": [
+      145.5,
+      187.5,
+      209.4
+    ],
+    "normal_strength": 0.34,
+    "normal_std": 4.76,
+    "rough_range": [
+      0.78,
+      0.9
+    ],
+    "orm_channels": "R=AO, G=Roughness, B=0 Metalness",
+    "files": {
+      "albedo": {
+        "file": "xps-blue-albedo.webp",
+        "bytes": 11198
+      },
+      "normal": {
+        "file": "xps-blue-normal.webp",
+        "bytes": 60618
+      },
+      "orm": {
+        "file": "xps-blue-orm.webp",
+        "bytes": 17324
+      }
+    },
+    "source": "cement-insulated-jafali.jpg",
+    "boxes": [
+      [
+        3898,
+        1200,
+        112,
+        1800
+      ]
+    ],
+    "physical_cm": 12.0,
+    "uv_scale": 8.33,
+    "num_patches": 304
   }
 ]

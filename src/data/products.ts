@@ -18,3 +18,12 @@ export function getProductBySlug(slug: string) {
 export function getProductById(id: string) {
   return PRODUCT_FAMILIES.find((f) => f.id === id);
 }
+
+export function getVariantBySku(sku: string) {
+  const normalized = sku.trim().toUpperCase();
+  for (const fam of PRODUCT_FAMILIES) {
+    const variant = fam.variants.find((item) => item.sku.toUpperCase() === normalized);
+    if (variant) return { family: fam, variant };
+  }
+  return undefined;
+}

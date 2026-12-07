@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Search, Box, Layers, ArrowUpDown, RotateCcw } from 'lucide-react';
+import { Search, Box, ArrowUpDown, RotateCcw } from 'lucide-react';
 import { useApp } from '@/lib/i18n';
 import { PRODUCT_FAMILIES, type MaterialCategory, type BlockStructureType } from '@/data/products';
+import { normalizeDigits } from '@/lib/quote-validation';
 
 export default function ProductsCatalogPage() {
   const { locale, addToBasket } = useApp();
@@ -16,16 +17,24 @@ export default function ProductsCatalogPage() {
   const [sizeFilter, setSizeFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'default' | 'strength' | 'thermal'>('default');
 
+  // Support deep link ?category=cement|volcanic cleanly on client navigation
+  useEffect(() => {
+    const paramCat = new URLSearchParams(window.location.search).get('category');
+    if (paramCat === 'cement' || paramCat === 'volcanic') {
+      setCategory(paramCat);
+    }
+  }, []);
+
   const allSizes = ['all', '10×20×40', '15×20×40', '20×20×40', '25×20×40', '30×20×40'];
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeDigits(query).trim().toLowerCase();
     const list = PRODUCT_FAMILIES.filter((fam) => {
       if (category !== 'all' && fam.category !== category) return false;
       if (structure !== 'all' && fam.structureType !== structure) return false;
       if (sizeFilter !== 'all' && !fam.variants.some((v) => v.sizeLabel === sizeFilter)) return false;
       if (q) {
-        const hay = `${fam.id} ${fam.nameAr} ${fam.nameEn} ${fam.descriptionAr} ${fam.descriptionEn} ${fam.variants.map((v) => v.sizeLabel).join(' ')}`.toLowerCase();
+        const hay = `${fam.id} ${fam.nameAr} ${fam.nameEn} ${fam.descriptionAr} ${fam.descriptionEn} ${fam.variants.map((v) => `${v.sizeLabel} ${v.sku}`).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -57,30 +66,29 @@ export default function ProductsCatalogPage() {
   };
 
   return (
-    <div className="bg-[#F3F1EC] min-h-screen">
-      {/* Header Band */}
-      <section className="bg-[#1C1E22] text-[#F3F1EC] border-b border-[#383B40] py-12">
+    <div className="bg-[#F3F1EC] min-h-screen text-[#1C1E22]">
+      {/* Daylight Architectural Masthead (No dark banner slab per CF-011) */}
+      <section className="border-b border-[#CFCAC0] bg-[#FFFFFF] py-12 sm:py-16">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-          <div className="text-xs font-bold text-[#F27642]">
-            {isAr ? 'الكتالوج الهندسي الكامل — 15 عائلة · 37 مقاساً' : 'COMPLETE TECHNICAL CATALOG · 15 FAMILIES · 37 SKUS'}
+          <div className="max-w-3xl border-s-2 border-[#E0521E] ps-5">
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#1C1E22]">
+              {isAr ? 'كتالوج البلوك الأسمنتي والبركاني' : 'Cement & Volcanic Masonry Catalog'}
+            </h1>
+            <p className="mt-3 text-base text-[#52565E] leading-[1.78]">
+              {isAr
+                ? 'جميع منتجات مصنع أنس الدهلوي (15 عائلة · 37 مقاساً معتمداً) موثقة من الملف التعريفي الرسمي مع معاينة ثلاثية الأبعاد تفاعلية لكل مقاس.'
+                : 'Complete factory catalog spanning 15 structural and thermal families (37 sizes) documented directly from official datasheets with interactive 3D inspection.'}
+            </p>
           </div>
-          <h1 className="mt-1 text-3xl sm:text-4xl font-bold">
-            {isAr ? 'منتجات البلوك الأسمنتي والبركاني' : 'Cement & Volcanic Masonry Catalog'}
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#C5C2BA]">
-            {isAr
-              ? 'جميع منتجات مصنع أنس الدهلوي موثقة من الملف التعريفي الرسمي وصور المصنع والموقع مع مجسمات 3D تفاعلية لكل مقاس.'
-              : 'Every verified factory block family documented directly from the official company profile, studio imagery, and interactive 3D geometry.'}
-          </p>
         </div>
       </section>
 
-      {/* Filter Toolbar */}
-      <section className="border-b border-[#CFCAC0] bg-[#E5E1D8] py-5">
+      {/* Editorial Filter Toolbar */}
+      <section className="border-b border-[#CFCAC0] bg-[#EFECE6] py-5">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-4">
           <div className="grid gap-3 md:grid-cols-12 items-center">
             <div className="md:col-span-5 relative">
-              <Search className="pointer-events-none absolute top-1/2 start-3 -translate-y-1/2 h-4 w-4 text-[#52565E]" />
+              <Search className="pointer-events-none absolute top-1/2 start-3 -translate-y-1/2 h-4 w-4 text-[#52565E]" aria-hidden="true" />
               <input
                 type="search"
                 value={query}
@@ -102,8 +110,8 @@ export default function ProductsCatalogPage() {
                   onClick={() => setCategory(c.val as 'all' | MaterialCategory)}
                   className={`min-h-[44px] rounded-[2px] border px-4 text-xs font-bold cursor-pointer ${
                     category === c.val
-                      ? 'border-[#1C1E22] bg-[#1C1E22] text-[#F3F1EC]'
-                      : 'border-[#B8B3A8] bg-white text-[#1C1E22]'
+                      ? 'border-[#1C1E22] bg-[#1C1E22] text-[#FFFFFF]'
+                      : 'border-[#B8B3A8] bg-white text-[#1C1E22] hover:border-[#383B40]'
                   }`}
                 >
                   {isAr ? c.ar : c.en}
@@ -112,7 +120,7 @@ export default function ProductsCatalogPage() {
             </div>
 
             <div className="md:col-span-3 flex items-center gap-2">
-              <ArrowUpDown className="h-4 w-4 shrink-0 text-[#52565E]" />
+              <ArrowUpDown className="h-4 w-4 shrink-0 text-[#52565E]" aria-hidden="true" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'default' | 'strength' | 'thermal')}
@@ -121,7 +129,7 @@ export default function ProductsCatalogPage() {
               >
                 <option value="default">{isAr ? 'الترتيب الافتراضي' : 'Default Catalog Order'}</option>
                 <option value="strength">{isAr ? 'الأعلى مقاومة للضغط (MPa)' : 'Highest Compressive Strength'}</option>
-                <option value="thermal">{isAr ? 'الأفضل عزلاً حرارياً (U-Value)' : 'Best Thermal Insulation (U-Value)'}</option>
+                <option value="thermal">{isAr ? 'الأفضل عزلاً حرارياً' : 'Lowest Thermal Figure'}</option>
               </select>
             </div>
           </div>
@@ -143,7 +151,7 @@ export default function ProductsCatalogPage() {
                 className={`min-h-[44px] rounded-[2px] border px-3.5 font-medium cursor-pointer ${
                   structure === s.val
                     ? 'border-[#E85D24] bg-[#E85D24] text-[#1C1E22] font-bold'
-                    : 'border-[#CFCAC0] bg-white text-[#1C1E22]'
+                    : 'border-[#CFCAC0] bg-white text-[#1C1E22] hover:border-[#383B40]'
                 }`}
               >
                 {isAr ? s.ar : s.en}
@@ -159,8 +167,8 @@ export default function ProductsCatalogPage() {
                 dir="ltr"
                 className={`min-h-[44px] rounded-[2px] border px-3.5 font-mono-spec cursor-pointer ${
                   sizeFilter === sz
-                    ? 'border-[#1C1E22] bg-[#1C1E22] text-[#F3F1EC]'
-                    : 'border-[#CFCAC0] bg-white text-[#1C1E22]'
+                    ? 'border-[#1C1E22] bg-[#1C1E22] text-[#FFFFFF]'
+                    : 'border-[#CFCAC0] bg-white text-[#1C1E22] hover:border-[#383B40]'
                 }`}
               >
                 {sz === 'all' ? (isAr ? 'الكل' : 'All') : `${sz} cm`}
@@ -170,25 +178,25 @@ export default function ProductsCatalogPage() {
         </div>
       </section>
 
-      {/* Catalog Grid */}
+      {/* Borderless Studio Catalog Plates */}
       <section className="py-12">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           {filtered.length === 0 ? (
-            <div className="border border-dashed border-[#B8B3A8] bg-white p-12 text-center space-y-4">
+            <div className="border-y border-[#CFCAC0] bg-white p-12 text-center space-y-4">
               <p className="text-base font-bold text-[#1C1E22]">
                 {isAr ? 'لم يتم العثور على منتجات تطابق الفلاتر المحددة.' : 'No masonry products match your active filters.'}
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] bg-[#E85D24] px-5 text-sm font-bold text-[#1C1E22] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] bg-[#E85D24] px-5 text-sm font-bold text-[#1C1E22] hover:bg-[#D44E19] cursor-pointer"
               >
                 <RotateCcw className="h-4 w-4" />
                 <span>{isAr ? 'إعادة ضبط جميع الفلاتر' : 'Reset All Filters'}</span>
               </button>
             </div>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((fam) => {
                 const activeVar =
                   sizeFilter !== 'all'
@@ -197,84 +205,80 @@ export default function ProductsCatalogPage() {
                 return (
                   <article
                     key={fam.id}
-                    className="flex flex-col justify-between border border-[#CFCAC0] bg-white hover:border-[#383B40] transition-colors"
+                    className="flex flex-col justify-between border-b border-[#CFCAC0] pb-6"
                   >
                     <div>
-                      <div className="relative aspect-[4/3] border-b border-[#CFCAC0] bg-white p-4 flex items-center justify-center">
+                      <Link href={`/products/${fam.slug}`} className="bg-[#F6F4EF] aspect-[4/3] p-5 flex items-center justify-center overflow-hidden group">
                         <img
                           src={fam.mainPhoto}
                           alt={isAr ? fam.nameAr : fam.nameEn}
-                          className="max-h-full max-w-full object-contain"
+                          loading="lazy"
+                          className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                         />
-                        <div className="absolute top-3 start-3 flex gap-1.5">
-                          <span className="rounded-[2px] bg-[#1C1E22] px-2 py-0.5 text-[11px] font-mono-spec text-[#F3F1EC]">
-                            {fam.id}
-                          </span>
-                          {fam.isNewRelease && (
-                            <span className="rounded-[2px] bg-[#E85D24] px-2 py-0.5 text-[11px] font-bold text-[#1C1E22]">
-                              {isAr ? 'جديد' : 'NEW'}
-                            </span>
-                          )}
-                        </div>
-                        <span className="absolute top-3 end-3 inline-flex items-center gap-1 rounded-[2px] border border-[#CFCAC0] bg-[#F3F1EC] px-2 py-0.5 text-[11px] font-semibold text-[#1C1E22]">
-                          <Box className="h-3 w-3 text-[#A8360E]" aria-hidden="true" />{' '}
-                          {isAr ? 'مجسم 3D' : '3D GLB'}
-                        </span>
-                      </div>
+                      </Link>
 
-                      <div className="p-5">
-                        <div className="flex items-center justify-between text-xs font-semibold text-[#A8360E]">
-                          <span>{isAr ? fam.shortTagAr : fam.shortTagEn}</span>
-                          {fam.hasExplodedCore && (
-                            <span className="inline-flex items-center gap-1 text-[#2D5A7B]">
-                              <Layers className="h-3.5 w-3.5" /> {isAr ? 'قلب عازل' : 'Insulated'}
-                            </span>
-                          )}
+                      <div className="pt-4 space-y-2">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-mono-spec font-semibold text-[#A8360E]" dir="ltr">
+                            {fam.id}
+                            {fam.isNewRelease ? ` · ${isAr ? 'إصدار جديد' : 'New'}` : ''}
+                          </span>
+                          <span className="text-[#5A5E66]">
+                            {isAr
+                              ? fam.variants.length === 1
+                                ? 'مقاس واحد'
+                                : fam.variants.length === 2
+                                ? 'مقاسان'
+                                : `${fam.variants.length} مقاسات`
+                              : `${fam.variants.length} ${fam.variants.length === 1 ? 'size' : 'sizes'}`}
+                          </span>
                         </div>
-                        <h2 className="mt-1 text-lg font-bold text-[#1C1E22]">
+
+                        <h2 className="text-lg font-bold text-[#1C1E22]">
                           <Link href={`/products/${fam.slug}`} className="hover:text-[#A8360E]">
                             {isAr ? fam.nameAr : fam.nameEn}
                           </Link>
                         </h2>
-                        <p className="mt-2 text-xs text-[#52565E] line-clamp-2">
+
+                        <p className="text-xs sm:text-sm text-[#52565E] line-clamp-2 leading-relaxed">
                           {isAr ? fam.descriptionAr : fam.descriptionEn}
                         </p>
 
-                        {/* Available Sizes */}
-                        <div className="mt-3 flex flex-wrap gap-1" dir="ltr">
-                          {fam.variants.map((v) => (
-                            <span
-                              key={v.sku}
-                              className="rounded-[2px] border border-[#CFCAC0] bg-[#F3F1EC] px-1.5 py-0.5 text-[11px] font-mono-spec text-[#1C1E22]"
-                            >
-                              {v.sizeLabel}
-                            </span>
-                          ))}
+                        {/* Available Sizes List */}
+                        <div className="pt-1 text-xs font-mono-spec text-[#5A5E66]" dir="ltr">
+                          {fam.variants.map((v) => v.sizeLabel).join(' · ')} cm
                         </div>
 
-                        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#E5E1D8] pt-3 text-[11px]">
+                        <div className="mt-3 grid grid-cols-3 gap-2 border-t border-[#CFCAC0]/70 pt-3 text-xs">
                           <div>
-                            <div className="text-[#5A5E66]">{isAr ? 'مقاومة الضغط' : 'STRENGTH'}</div>
-                            <div className="font-mono-spec font-semibold text-[#1C1E22]" dir="ltr">{activeVar.compressiveStrengthMpa || '—'}</div>
+                            <div className="text-[#5A5E66] text-[11px]">{isAr ? 'مقاومة الضغط' : 'Strength'}</div>
+                            <div className="font-mono-spec font-semibold text-[#1C1E22]" dir="ltr">
+                              {activeVar.compressiveStrengthMpa || '—'}
+                            </div>
                           </div>
                           <div>
-                            <div className="text-[#5A5E66]">{isAr ? 'الوزن' : 'WEIGHT'}</div>
-                            <div className="font-mono-spec font-semibold text-[#1C1E22]" dir="ltr">{activeVar.weightKg || '—'}</div>
+                            <div className="text-[#5A5E66] text-[11px]">{isAr ? 'الوزن' : 'Weight'}</div>
+                            <div className="font-mono-spec font-semibold text-[#1C1E22]" dir="ltr">
+                              {activeVar.weightKg || '—'}
+                            </div>
                           </div>
                           <div>
-                            <div className="text-[#5A5E66]">{isAr ? 'العزل الحراري' : 'U-VALUE'}</div>
-                            <div className="font-mono-spec font-semibold text-[#1C1E22]" dir="ltr">{activeVar.thermalUValue || '—'}</div>
+                            <div className="text-[#5A5E66] text-[11px]">{isAr ? 'القيمة الحرارية' : 'Thermal'}</div>
+                            <div className="font-mono-spec font-semibold text-[#1C1E22]" dir="ltr">
+                              {activeVar.thermalUValue || '—'}
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 border-t border-[#CFCAC0]">
+                    <div className="mt-5 flex items-center gap-2">
                       <Link
                         href={`/products/${fam.slug}`}
-                        className="flex min-h-[44px] items-center justify-center border-e border-[#CFCAC0] text-xs font-bold text-[#1C1E22] hover:bg-[#E5E1D8]"
+                        className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-[4px] border border-[#383B40] bg-white px-3 text-xs font-bold text-[#1C1E22] hover:bg-[#EFECE6]"
                       >
-                        {isAr ? 'التفاصيل ومعاينة 3D' : 'Details & 3D'}
+                        <Box className="h-3.5 w-3.5 text-[#A8360E]" aria-hidden="true" />
+                        <span>{isAr ? 'التفاصيل و 3D' : 'Specs & 3D'}</span>
                       </Link>
                       <button
                         type="button"
@@ -289,7 +293,7 @@ export default function ProductsCatalogPage() {
                             photo: fam.mainPhoto,
                           })
                         }
-                        className="flex min-h-[44px] items-center justify-center bg-[#F3F1EC] text-xs font-bold text-[#A8360E] hover:bg-[#E85D24] hover:text-[#1C1E22] cursor-pointer"
+                        className="flex flex-1 min-h-[44px] items-center justify-center rounded-[4px] bg-[#E85D24] px-3 text-xs font-bold text-[#1C1E22] hover:bg-[#D44E19] cursor-pointer"
                       >
                         {isAr ? '+ أضف للتسعير' : '+ Add to Quote'}
                       </button>
@@ -299,6 +303,13 @@ export default function ProductsCatalogPage() {
               })}
             </div>
           )}
+
+          {/* Honest Thermal Data Provenance Footnote */}
+          <p className="mt-12 border-t border-[#CFCAC0] pt-5 text-xs text-[#5A5E66] max-w-4xl leading-relaxed">
+            {isAr
+              ? 'القيم الحرارية والفيزيائية منقولة نصياً كما وردت في بطاقات الملف التعريفي الرسمي للمصنع (بعض الصفحات تطبع القيمة بوحدة W/m·K تحت مسمى U-Value). لحسابات كود البناء السعودي SBC 601/602 للجدار الكامل، يُرجى طلب تقارير المختبر المعتمدة من فريق المبيعات.'
+              : 'Thermal and physical figures reflect the official factory profile sheets verbatim (several sheets print W/m·K conductivity units under a U-Value label). For full SBC 601/602 wall-assembly transmittance calculations including mortar and plaster layers, request certified laboratory test reports from sales.'}
+          </p>
         </div>
       </section>
     </div>
